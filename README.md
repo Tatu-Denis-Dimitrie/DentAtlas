@@ -1,8 +1,25 @@
+<div align="center">
+
+<img src="frontend/public/favicon.svg" width="88" height="88" alt="DentAtlas logo" />
+
 # DentAtlas
 
-An interactive 3D atlas of the human dentition: every tooth and every layer, from enamel to nerves.
+**An interactive 3D atlas of the human dentition**: every tooth and every layer, from enamel to nerves.
 
-![DentAtlas home page: a molar in X-ray mode with the enamel, dentin, pulp and nerves highlighted](docs/images/hero.jpg)
+[![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Three.js](https://img.shields.io/badge/Three.js-r187-111111?logo=threedotjs&logoColor=white)](https://threejs.org/)
+[![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
+
+<br />
+
+<img src="docs/screenshots/hero.jpg" width="100%" alt="DentAtlas home page: a molar in X-ray mode with the enamel, dentin, pulp and nerves highlighted" />
+
+</div>
+
+<br />
 
 DentAtlas is an educational single-page site that shows the whole human dentition in 3D: the 32 permanent and 20 primary teeth, arranged on the dental arches as in a real mouth. Clicking any tooth opens a detail panel with a sectioned 3D model of it (enamel, dentin, pulp, cementum, periodontal ligament, alveolar bone, gingiva, blood vessels and nerves), a labeled 2D cross-section, and the key facts about it: dimensions, roots and canals, cusps, eruption age, functions, clinical notes and a fun fact.
 
@@ -20,13 +37,13 @@ All 3D models are generated procedurally in the browser from the average anatomi
 
 | 3D explorer | Occlusal view with FDI numbers |
 | :---: | :---: |
-| ![3D explorer with both arches](docs/images/explorer.jpg) | ![Occlusal view of the upper arch](docs/images/occlusal.jpg) |
+| ![3D explorer with both arches](docs/screenshots/explorer.jpg) | ![Occlusal view of the upper arch](docs/screenshots/occlusal.jpg) |
 | **Layered model, sectioned** | **X-ray mode** |
-| ![Sectioned lower first molar with all layers](docs/images/drawer-3d.jpg) | ![Upper canine in X-ray mode](docs/images/drawer-xray.jpg) |
+| ![Sectioned lower first molar with all layers](docs/screenshots/drawer-3d.jpg) | ![Upper canine in X-ray mode](docs/screenshots/drawer-xray.jpg) |
 | **2D cross-section** | **Tooth layers section** |
-| ![Labeled 2D cross-section of the upper first molar](docs/images/section-2d.jpg) | ![Tooth layers section of the page](docs/images/anatomy.jpg) |
+| ![Labeled 2D cross-section of the upper first molar](docs/screenshots/section-2d.jpg) | ![Tooth layers section of the page](docs/screenshots/anatomy.jpg) |
 | **Quiz** | **Mobile** |
-| ![Quiz with immediate feedback](docs/images/quiz.jpg) | ![Home page, explorer and detail panel on a phone](docs/images/mobile.jpg) |
+| ![Quiz with immediate feedback](docs/screenshots/quiz.jpg) | ![Home page, explorer and detail panel on a phone](docs/screenshots/mobile.jpg) |
 
 ## Getting started
 
