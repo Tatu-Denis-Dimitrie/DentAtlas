@@ -1,0 +1,284 @@
+/* FactsSection — bento grid of stats and facts (prefix .facts). */
+
+.facts__ambient::before {
+  width: 1000px;
+  height: 680px;
+  left: 50%;
+  top: 30%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(167, 139, 250, 0.065), transparent);
+}
+
+.facts__ambient::after {
+  width: 600px;
+  height: 600px;
+  right: -200px;
+  bottom: -10%;
+  background: radial-gradient(closest-side, rgba(56, 189, 248, 0.05), transparent);
+}
+
+.facts__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.85rem, 0.5rem + 1vw, 1.25rem);
+}
+
+/* ---------- Tiles ---------- */
+
+.facts__tile {
+  --c: var(--accent);
+  position: relative;
+  min-width: 0;
+  min-height: 200px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 95% at 0% 0%, color-mix(in srgb, var(--c) 11%, transparent), transparent 55%),
+    var(--grad-surface);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.facts__tile:hover {
+  border-color: color-mix(in srgb, var(--c) 36%, transparent);
+  box-shadow: 0 24px 60px -36px color-mix(in srgb, var(--c) 70%, transparent);
+}
+
+.facts__tile.skeleton {
+  border-color: transparent;
+}
+
+/* ---------- Stats ---------- */
+
+.facts__stat-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(1.15rem, 0.9rem + 0.8vw, 1.5rem);
+}
+
+.facts__value {
+  width: fit-content;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.9rem + 2vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #ffffff 5%, color-mix(in srgb, var(--c) 85%, #ffffff) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.facts__num {
+  display: inline-grid;
+  justify-items: end;
+}
+
+.facts__num > span {
+  grid-area: 1 / 1;
+}
+
+/* The invisible final value reserves the slot width, so the counting number never shifts the layout. */
+.facts__num-final {
+  visibility: hidden;
+}
+
+.facts__unit {
+  margin-left: 0.06em;
+  font-size: 0.52em;
+  letter-spacing: 0;
+}
+
+.facts__unit.is-sep {
+  margin: 0 0.04em;
+  font-size: 0.8em;
+}
+
+.facts__label {
+  margin-top: 0.85rem;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.facts__detail {
+  margin-top: 0.35rem;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.facts__detail:not(:last-child) {
+  margin-bottom: 1.1rem;
+}
+
+.facts__meter {
+  display: block;
+  height: 4px;
+  margin-top: auto;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.facts__meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 70%, transparent), var(--c));
+  box-shadow: 0 0 12px var(--c);
+  transform-origin: left center;
+}
+
+/* ---------- Facts ---------- */
+
+.facts__fact {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1.15rem, 0.9rem + 0.8vw, 1.5rem);
+}
+
+.facts__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  color: var(--c);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--c) 32%, transparent),
+    0 10px 24px -12px color-mix(in srgb, var(--c) 70%, transparent);
+}
+
+.facts__fact-title {
+  font-size: var(--fs-lg);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.facts__fact-body {
+  margin-top: 0.45rem;
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.facts__fact--wide {
+  grid-column: span 2;
+}
+
+.facts__fact--banner {
+  grid-column: 1 / -1;
+  min-height: 0;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.facts__fact--banner .facts__fact-body {
+  max-width: 80ch;
+}
+
+.facts__fact--feature {
+  grid-column: span 2;
+  grid-row: span 2;
+  justify-content: space-between;
+  padding: clamp(1.4rem, 1rem + 1.4vw, 2.25rem);
+  background:
+    radial-gradient(85% 80% at 100% 0%, color-mix(in srgb, var(--c) 20%, transparent), transparent 62%),
+    radial-gradient(70% 70% at 0% 100%, rgba(167, 139, 250, 0.1), transparent 62%),
+    var(--grad-surface);
+}
+
+.facts__fact--feature .facts__icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+}
+
+.facts__fact--feature .facts__fact-title {
+  font-size: var(--fs-2xl);
+}
+
+.facts__fact--feature .facts__fact-body {
+  max-width: 44ch;
+  margin-top: 0.7rem;
+  font-size: var(--fs-md);
+  line-height: 1.7;
+}
+
+.facts__bg-icon {
+  position: absolute;
+  z-index: -1;
+  top: -34px;
+  right: -34px;
+  color: var(--c);
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1023px) {
+  .facts__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(180px, auto);
+  }
+
+  .facts__fact--feature {
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 599px) {
+  .facts__grid {
+    grid-auto-rows: auto;
+  }
+
+  .facts__fact,
+  .facts__fact--wide,
+  .facts__fact--banner {
+    grid-column: 1 / -1;
+  }
+
+  .facts__fact--banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .facts__stat-inner {
+    padding: 1rem;
+  }
+
+  .facts__value {
+    font-size: 2.35rem;
+  }
+
+  .facts__label {
+    font-size: var(--fs-sm);
+  }
+
+  .facts__detail {
+    font-size: var(--fs-xs);
+  }
+
+  .facts__tile.skeleton {
+    min-height: 160px;
+  }
+}

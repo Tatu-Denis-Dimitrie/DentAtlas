@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DentAtlas — geometry dev</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #070b14; color: #cfd8e6; font: 12px/1.4 system-ui, sans-serif; overflow: hidden; }
+      #c { position: fixed; inset: 0; }
+      #labels { position: fixed; inset: 0; pointer-events: none; }
+      #labels span { position: absolute; transform: translate(-50%, 0); white-space: nowrap; opacity: 0.75; }
+      canvas.section { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #0b1020; }
+    </style>
+  </head>
+  <body>
+    <div id="c"></div>
+    <div id="labels"></div>
+    <script type="module" src="./geometry.ts"></script>
+  </body>
+</html>

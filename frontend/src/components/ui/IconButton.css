@@ -1,0 +1,149 @@
+.ui-iconbtn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  transition:
+    color var(--dur) var(--ease-out),
+    background var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.ui-iconbtn--sm {
+  width: 32px;
+  height: 32px;
+}
+
+.ui-iconbtn--lg {
+  width: 46px;
+  height: 46px;
+}
+
+.ui-iconbtn--ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.ui-iconbtn--solid {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+
+.ui-iconbtn:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+}
+
+.ui-iconbtn--solid:hover:not(:disabled) {
+  background: #7ff3df;
+  color: var(--accent-ink);
+}
+
+.ui-iconbtn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.ui-iconbtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ui-iconbtn:focus-visible {
+  border-radius: 50%;
+}
+
+.ui-iconbtn__icon {
+  display: inline-grid;
+  place-items: center;
+}
+
+.ui-iconbtn__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ui-iconbtn--sm .ui-iconbtn__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- CSS tooltip: any positioned element with data-tooltip ---------- */
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 9px);
+  z-index: 30;
+  padding: 0.38rem 0.62rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: rgba(7, 12, 23, 0.97);
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -4px);
+  pointer-events: none;
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 380ms;
+}
+
+[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+[data-tooltip-side='top']::after {
+  top: auto;
+  bottom: calc(100% + 9px);
+  transform: translate(-50%, 4px);
+}
+
+[data-tooltip-side='left']::after {
+  left: auto;
+  right: calc(100% + 9px);
+  top: 50%;
+  transform: translate(4px, -50%);
+}
+
+[data-tooltip-side='right']::after {
+  left: calc(100% + 9px);
+  top: 50%;
+  transform: translate(-4px, -50%);
+}
+
+[data-tooltip-side='left']:hover::after,
+[data-tooltip-side='left']:focus-visible::after,
+[data-tooltip-side='right']:hover::after,
+[data-tooltip-side='right']:focus-visible::after {
+  transform: translate(0, -50%);
+}
+
+@media (hover: none) {
+  [data-tooltip]::after {
+    display: none;
+  }
+}

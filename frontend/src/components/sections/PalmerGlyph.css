@@ -1,0 +1,41 @@
+/* PalmerGlyph — Palmer notation drawn with CSS borders (prefix .pg). Size follows the font size. */
+
+.pg {
+  --pg-line: max(2px, 0.075em);
+  --pg-color: currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.15em;
+  padding: 0.04em 0.16em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pg__value {
+  display: block;
+}
+
+/* Upper right "6┘": lines on the right and below. */
+.pg--ur {
+  border-right: var(--pg-line) solid var(--pg-color);
+  border-bottom: var(--pg-line) solid var(--pg-color);
+}
+
+/* Upper left "└6": lines on the left and below. */
+.pg--ul {
+  border-left: var(--pg-line) solid var(--pg-color);
+  border-bottom: var(--pg-line) solid var(--pg-color);
+}
+
+/* Lower right "6┐": lines on the right and above. */
+.pg--lr {
+  border-right: var(--pg-line) solid var(--pg-color);
+  border-top: var(--pg-line) solid var(--pg-color);
+}
+
+/* Lower left "┌6": lines on the left and above. */
+.pg--ll {
+  border-left: var(--pg-line) solid var(--pg-color);
+  border-top: var(--pg-line) solid var(--pg-color);
+}

@@ -1,0 +1,131 @@
+/*
+ * Design tokens — DentAtlas (docs/SPEC.md §7).
+ * Dark, premium, "medical-tech" look: deep navy background, luminous mint/cyan accents, glass surfaces.
+ * Every component should use these variables instead of hard-coded values.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #050810;
+  --bg-2: #080d19;
+  --bg-elev: #0c1322;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --surface-3: rgba(255, 255, 255, 0.09);
+  --glass: rgba(12, 19, 34, 0.62);
+  --glass-strong: rgba(10, 16, 30, 0.86);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Text */
+  --text: #e9eef8;
+  --text-muted: #9aa8bf;
+  --text-dim: #66748c;
+
+  /* Accents */
+  --accent: #5eead4;          /* mint — primary accent, highlights, focus */
+  --accent-strong: #2dd4bf;
+  --accent-2: #38bdf8;        /* cyan */
+  --accent-3: #a78bfa;        /* violet */
+  --accent-ink: #032b27;      /* text on accent backgrounds */
+  --accent-soft: rgba(94, 234, 212, 0.12);
+  --danger: #fb7185;
+  --success: #4ade80;
+  --warning: #fbbf24;
+
+  /* Anatomical layer colours (mirror of src/three/palette.ts) */
+  --layer-gingiva: #e7848f;
+  --layer-bone: #d8c8ad;
+  --layer-pdl: #f4a7b9;
+  --layer-cementum: #cfae72;
+  --layer-enamel: #f4f0e6;
+  --layer-dentin: #e9c98b;
+  --layer-pulp: #ef6f7f;
+  --layer-vessels: #e5484d;
+  --layer-nerves: #ffd54a;
+  --artery: #e5484d;
+  --vein: #4c7bf3;
+
+  /* Tooth type colours (mirror of TYPE_COLORS) */
+  --type-incisor: #5eead4;
+  --type-canine: #c4b5fd;
+  --type-premolar: #7dd3fc;
+  --type-molar: #fbbf24;
+
+  /* Gradients */
+  --grad-accent: linear-gradient(135deg, #5eead4 0%, #38bdf8 55%, #a78bfa 100%);
+  --grad-text: linear-gradient(120deg, #ffffff 0%, #c9fff5 40%, #7dd3fc 75%, #c4b5fd 100%);
+  --grad-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+
+  /* Typography */
+  --font-display: 'Sora Variable', 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem);
+  --fs-3xl: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  --fs-hero: clamp(2.6rem, 1.6rem + 4.2vw, 5.25rem);
+
+  /* Shape & depth */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 2px 10px -2px rgba(0, 0, 0, 0.45);
+  --shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 40px 100px -30px rgba(0, 0, 0, 0.8);
+  --glow: 0 0 0 1px rgba(94, 234, 212, 0.28), 0 12px 40px -12px rgba(94, 234, 212, 0.45);
+  --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --nav-h: 72px;
+  --section-y: clamp(4.5rem, 3rem + 6vw, 9rem);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur: 280ms;
+  --dur-slow: 600ms;
+
+  /* Layers (z-index) */
+  --z-canvas: 1;
+  --z-overlay: 20;
+  --z-nav: 50;
+  --z-drawer: 80;
+  --z-toast: 100;
+
+  /* ---- Extensions (shell agent) — additive, every token above is unchanged ---- */
+  --bg-3: #0a1120;
+  --text-soft: #c4cee0;          /* between --text and --text-muted, for long-form copy */
+  --line: rgba(255, 255, 255, 0.06);
+  --accent-glow: rgba(94, 234, 212, 0.35);
+  --accent-line: rgba(94, 234, 212, 0.45);
+  --fs-2xs: 0.6875rem;
+  --grad-line: linear-gradient(90deg, transparent, rgba(94, 234, 212, 0.5) 30%, rgba(56, 189, 248, 0.4) 70%, transparent);
+  --grad-border: linear-gradient(135deg, rgba(94, 234, 212, 0.6), rgba(56, 189, 248, 0.18) 45%, rgba(167, 139, 250, 0.5));
+  --grad-panel: linear-gradient(180deg, rgba(16, 25, 44, 0.9), rgba(8, 13, 25, 0.92));
+  --shadow-panel: 0 30px 80px -24px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-xslow: 900ms;
+  /* Film-grain texture (tiled SVG noise), used very faintly over the page background. */
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur: 1ms;
+    --dur-slow: 1ms;
+    --dur-xslow: 1ms;
+  }
+}

@@ -1,0 +1,356 @@
+/*
+ * Odontogram. Teeth are sized in millimetres × --k (pixels per mm), where --k is derived from the container width
+ * via container query units and clamped to [--k-min, --k-max]; below --k-min the chart scrolls horizontally.
+ */
+.odo {
+  --k-min: 4.4px;
+  --k-max: 7.6px;
+  --num-h: 28px;
+  --odo-pad: 20px;
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+}
+
+.odo--sm {
+  --k-min: 3px;
+  --k-max: 4.6px;
+  --num-h: 22px;
+  --odo-pad: 10px;
+}
+
+.odo__scroller {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  padding-block: 8px;
+}
+
+.odo__scroller.is-overflowing {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%);
+}
+
+.odo__chart {
+  --k: clamp(var(--k-min), calc((100cqw - 2 * var(--odo-pad)) / var(--total-mm)), var(--k-max));
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  margin-inline: auto;
+  padding-inline: var(--odo-pad);
+}
+
+/* ---------- rows ---------- */
+
+.odo__row {
+  display: flex;
+  gap: calc(var(--k) * 3.2);
+}
+
+.odo__half {
+  display: flex;
+  gap: calc(var(--k) * 0.55);
+}
+
+.odo__row--upper .odo__half {
+  align-items: flex-end;
+}
+
+.odo__row--lower .odo__half {
+  align-items: flex-start;
+}
+
+.odo__occlusal {
+  width: 100%;
+  height: 1px;
+  margin-block: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.16) 6%,
+    rgba(94, 234, 212, 0.35) 50%,
+    rgba(255, 255, 255, 0.16) 94%,
+    transparent
+  );
+}
+
+.odo__midline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-0.5px);
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.14) 15%, rgba(94, 234, 212, 0.3) 50%, rgba(255, 255, 255, 0.14) 85%, transparent);
+  pointer-events: none;
+}
+
+/* ---------- labels ---------- */
+
+.odo__labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  color: var(--text-dim);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.odo__labels--top {
+  margin-bottom: 0.9rem;
+}
+
+.odo__labels--bottom {
+  margin-top: 0.9rem;
+}
+
+.odo__labels b {
+  margin-right: 0.35rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.odo__jaw {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-muted);
+}
+
+.odo__caption {
+  margin-top: 0.6rem;
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- teeth ---------- */
+
+.odo__tooth {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+  width: calc(var(--md) * var(--k));
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--dur) var(--ease-out), filter var(--dur) var(--ease-out);
+}
+
+.odo__row--lower .odo__tooth {
+  flex-direction: column-reverse;
+}
+
+.odo__tooth:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.odo__glyph {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 100%;
+  height: calc(var(--upper-h) * var(--k));
+  pointer-events: none;
+}
+
+.odo__row--lower .odo__glyph {
+  height: calc(var(--lower-h) * var(--k));
+  align-items: flex-start;
+}
+
+.odo__glyph .tglyph {
+  flex: none;
+  width: calc(var(--gw) * var(--k));
+  height: calc(var(--gh) * var(--k));
+  transition:
+    transform 420ms var(--ease-out),
+    filter var(--dur) var(--ease-out);
+}
+
+.odo__num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--num-h);
+  min-width: 100%;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  isolation: isolate;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.odo--sm .odo__num {
+  font-size: 11px;
+}
+
+.odo--palmer .odo__num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: -0.04em;
+}
+
+/* Type colour tick, next to the occlusal line. */
+.odo__num::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: min(14px, 60%);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--type-color);
+  opacity: 0.5;
+  transform: translateX(-50%);
+  transition:
+    opacity var(--dur) var(--ease-out),
+    width var(--dur) var(--ease-out);
+}
+
+.odo__row--lower .odo__num::after {
+  top: 2px;
+  bottom: auto;
+}
+
+/* Hover / focus / store-driven hover (e.g. from the 3D arch). */
+.odo__tooth:hover .tglyph,
+.odo__tooth:focus-visible .tglyph,
+.odo__tooth.is-hovered .tglyph {
+  filter: drop-shadow(0 0 7px rgba(94, 234, 212, 0.5));
+}
+
+.odo__row--upper .odo__tooth:hover .tglyph,
+.odo__row--upper .odo__tooth.is-hovered .tglyph,
+.odo__row--upper .odo__tooth:focus-visible .tglyph {
+  transform: translateY(3px);
+}
+
+.odo__row--lower .odo__tooth:hover .tglyph,
+.odo__row--lower .odo__tooth.is-hovered .tglyph,
+.odo__row--lower .odo__tooth:focus-visible .tglyph {
+  transform: translateY(-3px);
+}
+
+.odo__tooth:hover .tglyph__crown,
+.odo__tooth.is-hovered .tglyph__crown,
+.odo__tooth:focus-visible .tglyph__crown {
+  stroke: var(--accent);
+}
+
+.odo__tooth:hover .tglyph__root,
+.odo__tooth.is-hovered .tglyph__root,
+.odo__tooth:focus-visible .tglyph__root {
+  stroke: rgba(94, 234, 212, 0.55);
+}
+
+.odo__tooth:hover .tglyph__pulp,
+.odo__tooth.is-hovered .tglyph__pulp,
+.odo__tooth:focus-visible .tglyph__pulp,
+.odo__tooth.is-selected .tglyph__pulp {
+  opacity: 0.95;
+}
+
+.odo__tooth:hover .tglyph__nerves,
+.odo__tooth.is-hovered .tglyph__nerves,
+.odo__tooth:focus-visible .tglyph__nerves,
+.odo__tooth.is-selected .tglyph__nerves {
+  opacity: 1;
+}
+
+.odo__tooth:hover .odo__num,
+.odo__tooth.is-hovered .odo__num,
+.odo__tooth:focus-visible .odo__num {
+  color: var(--text);
+}
+
+.odo__tooth:hover .odo__num::after,
+.odo__tooth.is-hovered .odo__num::after {
+  opacity: 1;
+  width: min(22px, 80%);
+}
+
+/* Selected (detail drawer open for this tooth). */
+.odo__tooth.is-selected .tglyph {
+  filter: drop-shadow(0 0 10px rgba(94, 234, 212, 0.65));
+}
+
+.odo__tooth.is-selected .tglyph__crown {
+  stroke: var(--accent);
+  stroke-width: 1.6px;
+}
+
+.odo__tooth.is-selected .odo__num {
+  color: var(--accent-ink);
+}
+
+.odo__tooth.is-selected .odo__num::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px 50%;
+  width: max(24px, 70%);
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 16px -2px rgba(94, 234, 212, 0.7);
+}
+
+.odo__tooth.is-selected .odo__num::after {
+  opacity: 0;
+}
+
+/* Type filter. Non-matching teeth fade out; matching teeth glow in their type colour. */
+.odo__tooth.is-dimmed {
+  opacity: 0.2;
+  filter: grayscale(0.85);
+}
+
+.odo__tooth.is-dimmed:hover,
+.odo__tooth.is-dimmed:focus-visible {
+  opacity: 0.55;
+}
+
+.odo__tooth.is-match .tglyph {
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--type-color) 55%, transparent));
+}
+
+.odo__tooth.is-match .tglyph__crown {
+  stroke: var(--type-color);
+}
+
+.odo__tooth.is-match .odo__num {
+  color: var(--text);
+}
+
+.odo__tooth.is-match .odo__num::after {
+  opacity: 1;
+  width: min(22px, 80%);
+}
+
+@media (hover: none) {
+  .odo__tooth:hover .tglyph {
+    transform: none;
+  }
+}
