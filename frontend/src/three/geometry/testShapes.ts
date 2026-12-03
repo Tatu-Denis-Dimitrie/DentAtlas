@@ -65,10 +65,10 @@ function make(dentition: Dentition, jaw: Jaw, rows: Row[]): ToothShapeInput[] {
 
 /** Rows in display order: permanent upper, permanent lower, primary upper, primary lower. */
 export const SHAPE_ROWS: readonly { title: string; shapes: ToothShapeInput[] }[] = [
-  { title: 'Permanenți — maxilar', shapes: make('permanent', 'upper', PERMANENT_UPPER) },
-  { title: 'Permanenți — mandibulă', shapes: make('permanent', 'lower', PERMANENT_LOWER) },
-  { title: 'Temporari — maxilar', shapes: make('primary', 'upper', PRIMARY_UPPER) },
-  { title: 'Temporari — mandibulă', shapes: make('primary', 'lower', PRIMARY_LOWER) },
+  { title: 'Permanent, upper', shapes: make('permanent', 'upper', PERMANENT_UPPER) },
+  { title: 'Permanent, lower', shapes: make('permanent', 'lower', PERMANENT_LOWER) },
+  { title: 'Primary, upper', shapes: make('primary', 'upper', PRIMARY_UPPER) },
+  { title: 'Primary, lower', shapes: make('primary', 'lower', PRIMARY_LOWER) },
 ];
 
 export const ALL_SHAPES: readonly ToothShapeInput[] = SHAPE_ROWS.flatMap((r) => r.shapes);

@@ -214,38 +214,38 @@ export default function Odontogram({ teeth, size = 'lg', showNumbers = true, onS
         <div
           className="odo__chart"
           role="group"
-          aria-label={`Odontogramă — dentiție ${primary ? 'temporară' : 'permanentă'}, ${teeth.length} de dinți`}
+          aria-label={`Odontogram, ${primary ? 'primary' : 'permanent'} dentition, ${teeth.length} teeth`}
           aria-describedby={hintId}
           style={{ '--upper-h': metrics.upperH, '--lower-h': metrics.lowerH } as CSSProperties}
         >
           {lg && (
             <div className="odo__labels odo__labels--top" aria-hidden="true">
               <span>
-                <b>Cadranul {q.ur}</b> dreapta sus
+                <b>Quadrant {q.ur}</b> upper right
               </span>
-              <span className="odo__jaw">Maxilar</span>
+              <span className="odo__jaw">Upper jaw</span>
               <span>
-                <b>Cadranul {q.ul}</b> stânga sus
+                <b>Quadrant {q.ul}</b> upper left
               </span>
             </div>
           )}
-          <div className="odo__row odo__row--upper" role="group" aria-label="Arcada superioară (maxilar)">
+          <div className="odo__row odo__row--upper" role="group" aria-label="Upper arch (maxilla)">
             <div className="odo__half">{upperRight.map((t) => renderTooth(t, 'upper'))}</div>
             <div className="odo__half">{upperLeft.map((t) => renderTooth(t, 'upper'))}</div>
           </div>
           <div className="odo__occlusal" aria-hidden="true" />
-          <div className="odo__row odo__row--lower" role="group" aria-label="Arcada inferioară (mandibulă)">
+          <div className="odo__row odo__row--lower" role="group" aria-label="Lower arch (mandible)">
             <div className="odo__half">{lowerRight.map((t) => renderTooth(t, 'lower'))}</div>
             <div className="odo__half">{lowerLeft.map((t) => renderTooth(t, 'lower'))}</div>
           </div>
           {lg && (
             <div className="odo__labels odo__labels--bottom" aria-hidden="true">
               <span>
-                <b>Cadranul {q.lr}</b> dreapta jos
+                <b>Quadrant {q.lr}</b> lower right
               </span>
-              <span className="odo__jaw">Mandibulă</span>
+              <span className="odo__jaw">Lower jaw</span>
               <span>
-                <b>Cadranul {q.ll}</b> stânga jos
+                <b>Quadrant {q.ll}</b> lower left
               </span>
             </div>
           )}
@@ -253,11 +253,11 @@ export default function Odontogram({ teeth, size = 'lg', showNumbers = true, onS
         </div>
       </div>
       <p id={hintId} className="visually-hidden">
-        Folosește săgețile pentru a te deplasa între dinți și Enter sau Spațiu pentru a deschide detaliile dintelui.
+        Use the arrow keys to move between teeth, and Enter or Space to open the tooth details.
       </p>
       {lg && (
         <p className="odo__caption">
-          Vedere din fața pacientului: partea dreaptă a pacientului apare în stânga diagramei.
+          View from the front of the patient: the patient's right side appears on the left of the chart.
         </p>
       )}
     </div>

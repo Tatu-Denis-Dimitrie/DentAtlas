@@ -6,283 +6,283 @@ namespace DentalAtlas.Api.Data;
 /// <summary>Permanent mandibular teeth (FDI quadrants 3 and 4). Measurements: Wheeler-style averages.</summary>
 internal static class PermanentLowerTeeth
 {
-    private static readonly string[] FourCusps = ["mezio-vestibular", "disto-vestibular", "mezio-lingual", "disto-lingual"];
+    private static readonly string[] FourCusps = ["mesiobuccal", "distobuccal", "mesiolingual", "distolingual"];
 
     public static readonly ToothTemplate[] Templates =
     [
         new()
         {
             Dentition = Dentition.Permanent, Jaw = Jaw.Lower, Position = 1, Kind = ToothKind.CentralIncisor,
-            ShortName = "Incisiv central",
+            ShortName = "Central incisor",
             Description =
-                "Cel mai mic dinte permanent și singurul aproape perfect simetric — e greu de spus dacă provine din dreapta sau din stânga. " +
-                "Coroana este îngustă, cu fața vestibulară netedă și o margine incizală dreaptă. " +
-                "Rădăcina este turtită lateral: foarte îngustă mezio-distal, dar lată vestibulo-lingual.",
+                "The smallest permanent tooth and the only one that is almost perfectly symmetrical, so it is hard to tell whether it comes from the right or the left. " +
+                "The crown is narrow, with a smooth labial surface and a straight incisal edge. " +
+                "The root is flattened sideways: very narrow mesiodistally but wide buccolingually.",
             Functions =
             [
-                "Taie alimentele împreună cu incisivii superiori",
-                "Sprijină buza inferioară",
-                "Participă la pronunția sunetelor",
+                "Cuts food together with the upper incisors",
+                "Supports the lower lip",
+                "Helps pronounce sounds",
             ],
-            Eruption = "6–7 ani", RootCompletion = "9 ani",
+            Eruption = "6–7 years", RootCompletion = "9 years",
             Dims = new(9.0, 12.5, 5.0, 3.5, 6.0, 5.3),
             Roots = Roots(1, SingleRoot, "1–2", 1,
-                "Rădăcină unică, foarte îngustă mezio-distal și lată vestibulo-lingual, cu depresiuni longitudinale pe ambele fețe proximale."),
+                "A single root, very narrow mesiodistally and wide buccolingually, with longitudinal depressions on both proximal surfaces."),
             Cusps = Cusps(0, [],
-                "Nu are cuspizi; marginea incizală dreaptă este așezată de obicei puțin lingual față de axul rădăcinii."),
-            Enamel = Note("≈ 1 mm la marginea incizală",
-                "Strat subțire de smalț; marginea incizală se uzează devreme, expunând o linie îngustă de dentină."),
+                "No cusps; the straight incisal edge usually sits slightly lingual to the long axis of the root."),
+            Enamel = Note("≈ 1 mm at the incisal edge",
+                "A thin layer of enamel; the incisal edge wears early, exposing a narrow line of dentin."),
             Dentin = Note(null,
-                "Peretele de dentină dintre canal și fețele proximale este foarte subțire, din cauza rădăcinii înguste."),
+                "The dentin wall between the canal and the proximal surfaces is very thin because the root is so narrow."),
             Pulp = Note(null,
-                "Camera pulpară este îngustă; la o parte dintre dinți canalul se împarte într-un canal vestibular și unul lingual."),
+                "The pulp chamber is narrow; in some of these teeth the canal splits into a labial and a lingual canal."),
             ClinicalNotes =
             [
-                "Fața linguală este locul unde tartrul se depune cel mai repede, chiar în dreptul orificiilor glandelor salivare de sub limbă.",
-                "Înghesuirea incisivilor inferiori este una dintre cele mai frecvente probleme ortodontice.",
-                "Poate avea un al doilea canal (lingual), ușor de omis la tratamentul de canal.",
+                "Its lingual surface is where tartar builds up fastest, right next to the openings of the salivary glands under the tongue.",
+                "Crowding of the lower incisors is one of the most common orthodontic problems.",
+                "It may have a second (lingual) canal that is easy to miss during root canal treatment.",
             ],
-            FunFact = "Este cel mai mic dinte permanent din gură: coroana lui are în jur de 5 mm lățime.",
+            FunFact = "It is the smallest permanent tooth in the mouth: its crown is only about 5 mm wide.",
         },
         new()
         {
             Dentition = Dentition.Permanent, Jaw = Jaw.Lower, Position = 2, Kind = ToothKind.LateralIncisor,
-            ShortName = "Incisiv lateral",
+            ShortName = "Lateral incisor",
             Description =
-                "Seamănă mult cu incisivul central inferior, dar este puțin mai lat și mai lung, iar marginea incizală este ușor răsucită distal, " +
-                "urmând curbura arcadei. Unghiul disto-incizal este mai rotunjit decât cel mezio-incizal. " +
-                "Rădăcina este unică, turtită mezio-distal și ceva mai lungă decât la incisivul central.",
+                "Very similar to the lower central incisor, but slightly wider and longer, with an incisal edge slightly twisted distally to follow the curve of the arch. " +
+                "The distoincisal angle is rounder than the mesioincisal one. " +
+                "The root is single, flattened mesiodistally and somewhat longer than on the central incisor.",
             Functions =
             [
-                "Taie alimentele",
-                "Face trecerea spre canin, urmând curbura arcadei",
-                "Susține buza inferioară",
+                "Cuts food",
+                "Leads into the canine, following the curve of the arch",
+                "Supports the lower lip",
             ],
-            Eruption = "7–8 ani", RootCompletion = "10 ani",
+            Eruption = "7–8 years", RootCompletion = "10 years",
             Dims = new(9.5, 14.0, 5.5, 4.0, 6.5, 5.8),
             Roots = Roots(1, SingleRoot, "1–2", 1,
-                "O singură rădăcină lungă, turtită mezio-distal, cu șanțuri longitudinale pe fețele proximale; uneori conține două canale."),
+                "A single long root, flattened mesiodistally, with longitudinal grooves on the proximal surfaces; it sometimes holds two canals."),
             Cusps = Cusps(0, [],
-                "Nu are cuspizi; marginea incizală este ușor răsucită distal, în continuarea curburii arcadei."),
+                "No cusps; the incisal edge is slightly twisted distally, continuing the curve of the arch."),
             Enamel = Note("≈ 1 mm",
-                "Smalț subțire, asemănător celui de la incisivul central inferior; uzura marginii incizale apare relativ devreme."),
+                "Thin enamel, similar to that of the lower central incisor; the incisal edge shows wear relatively early."),
             Dentin = Note(null,
-                "Dentina rădăcinii este lată vestibulo-lingual și foarte subțire pe fețele proximale."),
+                "The root dentin is wide buccolingually and very thin on the proximal surfaces."),
             Pulp = Note(null,
-                "Canalul poate fi unic sau dublat (vestibular și lingual), cele două unindu-se frecvent spre apex."),
+                "The canal may be single or double (labial and lingual), the two often merging near the apex."),
             ClinicalNotes =
             [
-                "Ca și incisivul central, poate avea două canale, iar al doilea este ușor de omis.",
-                "Este frecvent implicat în înghesuirile dentare din zona frontală.",
-                "Tartrul se depune rapid și pe fața linguală a acestui dinte.",
+                "Like the central incisor, it may have two canals, and the second one is easy to miss.",
+                "It is often involved in crowding of the front teeth.",
+                "Tartar also builds up quickly on its lingual surface.",
             ],
-            FunFact = "Spre deosebire de maxilar, unde incisivul central este mult mai lat decât lateralul, la mandibulă lateralul este chiar puțin mai lat decât centralul.",
+            FunFact = "Unlike in the upper jaw, where the central incisor is much wider than the lateral, in the lower jaw the lateral incisor is actually slightly wider than the central.",
         },
         new()
         {
             Dentition = Dentition.Permanent, Jaw = Jaw.Lower, Position = 3, Kind = ToothKind.Canine,
-            ShortName = "Canin", PopularName = "Colț",
+            ShortName = "Canine",
             Description =
-                "Asemănător caninului superior, dar mai îngust, cu o coroană lungă și un cuspid mai puțin ascuțit. " +
-                "Creasta mezială a cuspidului este mai scurtă decât cea distală, iar conturul mezial al coroanei continuă aproape în linie dreaptă conturul rădăcinii. " +
-                "Cingulumul lingual este discret, iar rădăcina lungă îl face foarte stabil.",
+                "Similar to the upper canine but narrower, with a long crown and a less pointed cusp. " +
+                "The mesial ridge of the cusp is shorter than the distal one, and the mesial outline of the crown runs almost in a straight line into the root. " +
+                "The lingual cingulum is discreet, and the long root makes the tooth very stable.",
             Functions =
             [
-                "Sfâșie alimentele",
-                "Participă la ghidajul lateral al mandibulei, împreună cu caninul superior",
-                "Susține colțul buzei inferioare",
+                "Tears food",
+                "Takes part in the lateral guidance of the mandible, together with the upper canine",
+                "Supports the corner of the lower lip",
             ],
-            Eruption = "9–10 ani", RootCompletion = "12–14 ani",
+            Eruption = "9–10 years", RootCompletion = "12–14 years",
             Dims = new(11.0, 16.0, 7.0, 5.5, 7.5, 7.0),
             Roots = Roots(1, SingleRoot, "1–2", 1,
-                "Rădăcină lungă (~16 mm), turtită mezio-distal; rareori se bifurcă într-o rădăcină vestibulară și una linguală."),
-            Cusps = Cusps(1, ["cuspidul canin"],
-                "Un singur cuspid, mai puțin ascuțit decât la caninul superior; creasta mezială este mai scurtă decât cea distală."),
-            Enamel = Note("până la ≈ 2 mm la vârful cuspidului",
-                "Smalțul este gros la vârful cuspidului, care se tocește cu vârsta prin contactul cu caninul superior."),
+                "A long root (about 16 mm), flattened mesiodistally; it occasionally splits into a labial and a lingual root."),
+            Cusps = Cusps(1, ["canine cusp"],
+                "A single cusp, less pointed than on the upper canine; the mesial ridge is shorter than the distal one."),
+            Enamel = Note("up to ≈ 2 mm at the cusp tip",
+                "The enamel is thick at the cusp tip, which wears down with age through contact with the upper canine."),
             Dentin = Note(null,
-                "Dentina formează o rădăcină lungă și masivă, cu pereți groși și rezistenți."),
+                "The dentin forms a long, massive root with thick, sturdy walls."),
             Pulp = Note(null,
-                "Un singur corn pulpar sub vârful cuspidului; canalul lung poate fi rareori dublat (vestibular și lingual)."),
+                "A single pulp horn under the cusp tip; the long canal is occasionally doubled (labial and lingual)."),
             ClinicalNotes =
             [
-                "Datorită rădăcinii lungi, este un stâlp foarte bun pentru protezele parțiale.",
-                "Este adesea unul dintre ultimii dinți păstrați la vârstnici.",
-                "Rareori are două rădăcini, ceea ce complică extracția sau tratamentul de canal.",
+                "Thanks to its long root, it is an excellent abutment for partial dentures.",
+                "It is often one of the last teeth kept in old age.",
+                "It occasionally has two roots, which complicates extraction or root canal treatment.",
             ],
-            FunFact = "Coroana caninului inferior este una dintre cele mai lungi din toată dentiția — în jur de 11 mm.",
+            FunFact = "The lower canine has one of the longest crowns in the whole dentition, about 11 mm.",
         },
         new()
         {
             Dentition = Dentition.Permanent, Jaw = Jaw.Lower, Position = 4, Kind = ToothKind.FirstPremolar,
-            ShortName = "Primul premolar",
+            ShortName = "First premolar",
             Description =
-                "Dinte de tranziție între canin și molari, care privit din lateral amintește de un canin mic. Cuspidul vestibular este mare și ascuțit, " +
-                "iar cel lingual este mic, uneori aproape nefuncțional. O creastă transversală unește cei doi cuspizi și separă două fosete mici. " +
-                "Are o singură rădăcină conică.",
+                "A transitional tooth between the canine and the molars that, seen from the side, looks like a small canine. The buccal cusp is large and pointed, " +
+                "while the lingual cusp is small and sometimes almost non-functional. A transverse ridge joins the two cusps and separates two small pits. " +
+                "It has a single conical root.",
             Functions =
             [
-                "Ajută caninul la sfâșierea alimentelor",
-                "Începe zdrobirea alimentelor",
-                "Susține colțul gurii",
+                "Helps the canine tear food",
+                "Starts crushing food",
+                "Supports the corner of the mouth",
             ],
-            Eruption = "10–12 ani", RootCompletion = "12–13 ani",
+            Eruption = "10–12 years", RootCompletion = "12–13 years",
             Dims = new(8.5, 14.0, 7.0, 5.0, 7.5, 6.5),
             Roots = Roots(1, SingleRoot, "1–2", 1,
-                "O singură rădăcină conică; la aproximativ un sfert dintre dinți canalul se împarte în două în treimea apicală."),
-            Cusps = Cusps(2, ["vestibular", "lingual"],
-                "Doi cuspizi: unul vestibular mare și ascuțit și unul lingual mic, unite printr-o creastă transversală."),
-            Enamel = Note("≈ 1,5 mm pe cuspidul vestibular",
-                "Smalțul este mai gros pe cuspidul vestibular, singurul care participă intens la masticație."),
+                "A single conical root; in about a quarter of these teeth the canal splits in two in the apical third."),
+            Cusps = Cusps(2, ["buccal", "lingual"],
+                "Two cusps: a large, pointed buccal cusp and a small lingual cusp, joined by a transverse ridge."),
+            Enamel = Note("≈ 1.5 mm on the buccal cusp",
+                "The enamel is thicker on the buccal cusp, the only one that works hard during chewing."),
             Dentin = Note(null,
-                "Coroana este înclinată lingual față de rădăcină, iar dentina urmează această înclinație."),
+                "The crown tilts lingually over the root, and the dentin follows this tilt."),
             Pulp = Note(null,
-                "Un corn pulpar vestibular proeminent și unul lingual discret; canalul este adesea complex, cu ramificări în treimea apicală."),
+                "A prominent buccal pulp horn and a discreet lingual one; the canal is often complex, with branches in the apical third."),
             ClinicalNotes =
             [
-                "Anatomia canalelor este mai complicată decât pare: împărțirea canalului spre apex poate trece neobservată.",
-                "Gaura mentonieră, situată de obicei în dreptul apexurilor premolarilor, trebuie avută în vedere la intervenții chirurgicale și la implanturi.",
-                "Cuspidul lingual mic face ca fosetele să fie înguste și ușor de colonizat de placă.",
+                "Its canal anatomy is more complicated than it looks: a split near the apex can go unnoticed.",
+                "The mental foramen, usually level with the premolar apices, must be kept in mind during surgery and implant placement.",
+                "The small lingual cusp makes the pits narrow and easy for plaque to colonize.",
             ],
-            FunFact = "Cuspidul său lingual este atât de mic încât, privit din lateral, dintele seamănă cu un canin mic — o adevărată formă de tranziție.",
+            FunFact = "Its lingual cusp is so small that, seen from the side, the tooth looks like a small canine: a true transitional form.",
         },
         new()
         {
             Dentition = Dentition.Permanent, Jaw = Jaw.Lower, Position = 5, Kind = ToothKind.SecondPremolar,
-            ShortName = "Al doilea premolar",
+            ShortName = "Second premolar",
             Description =
-                "Mai mare și mai „molarizat” decât primul premolar inferior. Forma cea mai frecventă are trei cuspizi — unul vestibular și doi linguali, " +
-                "separați de șanțuri în formă de Y —, iar cealaltă are doi cuspizi, cu un șanț central în formă de H sau U. " +
-                "Rădăcina este unică, mai lungă și mai robustă decât la primul premolar.",
+                "Larger and more molar-like than the lower first premolar. Its most common form has three cusps (one buccal and two lingual) " +
+                "separated by Y-shaped grooves; the other form has two cusps, with an H- or U-shaped central groove. " +
+                "The root is single, longer and sturdier than on the first premolar.",
             Functions =
             [
-                "Zdrobește și macină alimentele",
-                "Susține ocluzia dintre primul premolar și primul molar",
-                "Ajută la menținerea dimensiunii verticale a feței",
+                "Crushes and grinds food",
+                "Supports the bite between the first premolar and the first molar",
+                "Helps keep the vertical height of the face",
             ],
-            Eruption = "11–12 ani", RootCompletion = "13–14 ani",
+            Eruption = "11–12 years", RootCompletion = "13–14 years",
             Dims = new(8.0, 14.5, 7.0, 5.0, 8.0, 7.0),
             Roots = Roots(1, SingleRoot, "1", 1,
-                "O singură rădăcină conică și robustă, mai lungă decât a primului premolar inferior, de obicei cu un singur canal."),
-            Cusps = Cusps(3, ["vestibular", "mezio-lingual", "disto-lingual"],
-                "În forma cea mai frecventă are trei cuspizi: unul vestibular mare și doi linguali mai mici, separați de un șanț în formă de Y."),
-            Enamel = Note("≈ 1,5–2 mm pe cuspizi",
-                "Smalțul acoperă o față ocluzală mai largă, cu fosete și șanțuri în formă de Y sau H."),
+                "A single conical, sturdy root, longer than that of the lower first premolar, usually with one canal."),
+            Cusps = Cusps(3, ["buccal", "mesiolingual", "distolingual"],
+                "In its most common form it has three cusps: a large buccal cusp and two smaller lingual cusps, separated by a Y-shaped groove."),
+            Enamel = Note("≈ 1.5–2 mm on the cusps",
+                "The enamel covers a wider occlusal surface, with pits and Y- or H-shaped grooves."),
             Dentin = Note(null,
-                "Dentina formează o coroană voluminoasă, aproape pătrată privită ocluzal la forma cu trei cuspizi."),
+                "The dentin forms a bulky crown that looks almost square from the occlusal side in the three-cusp form."),
             Pulp = Note(null,
-                "Două sau trei coarne pulpare, după numărul cuspizilor; canalul este de obicei unic și relativ drept."),
+                "Two or three pulp horns, depending on the number of cusps; the canal is usually single and fairly straight."),
             ClinicalNotes =
             [
-                "După măselele de minte, este dintele care lipsește cel mai des din naștere; molarul de lapte de deasupra poate rămâne atunci pe arcadă mulți ani.",
-                "Gaura mentonieră se află adesea chiar sub apexul lui.",
-                "Erupe printre ultimii, iar pierderea timpurie a molarului temporar îi poate lăsa spațiu insuficient.",
+                "After the wisdom teeth, it is the tooth most often missing from birth; the primary molar above it may then stay in the mouth for many years.",
+                "The mental foramen often lies right below its apex.",
+                "It is among the last teeth to erupt, and early loss of the primary molar can leave it without enough space.",
             ],
-            FunFact = "Este singurul premolar care are frecvent trei cuspizi, motiv pentru care seamănă cu un molar în miniatură.",
+            FunFact = "It is the only premolar that often has three cusps, which is why it looks like a miniature molar.",
         },
         new()
         {
             Dentition = Dentition.Permanent, Jaw = Jaw.Lower, Position = 6, Kind = ToothKind.FirstMolar,
-            ShortName = "Primul molar", PopularName = "Molarul de 6 ani",
+            ShortName = "First molar", PopularName = "Six-year molar",
             Description =
-                "Cel mai mare dinte al mandibulei și, de obicei, primul dinte permanent care erupe. Coroana este alungită mezio-distal și are cinci cuspizi: " +
-                "trei vestibulari (mezio-vestibular, disto-vestibular și distal) și doi linguali, mai înalți și mai ascuțiți. " +
-                "Are două rădăcini bine separate — mezială, curbată distal, și distală, mai dreaptă.",
+                "The largest tooth of the mandible and usually the first permanent tooth to erupt. The crown is elongated mesiodistally and has five cusps: " +
+                "three buccal (mesiobuccal, distobuccal and distal) and two lingual, taller and sharper. " +
+                "It has two well-separated roots: a mesial root curved distally and a straighter distal root.",
             Functions =
             [
-                "Macină alimentele — principalul dinte al masticației",
-                "Stabilește relația de ocluzie cu primul molar superior",
-                "Ghidează erupția și alinierea celorlalți dinți posteriori",
+                "Grinds food; it is the main chewing tooth",
+                "Sets the bite relationship with the upper first molar",
+                "Guides the eruption and alignment of the other back teeth",
             ],
-            Eruption = "6–7 ani", RootCompletion = "9–10 ani",
+            Eruption = "6–7 years", RootCompletion = "9–10 years",
             Dims = new(7.5, 14.0, 11.0, 9.0, 10.5, 9.0),
             Roots = Roots(2, LowerMolarRoots, "3–4", 3,
-                "Două rădăcini late și bine separate: mezială (curbată distal, cu două canale) și distală (mai dreaptă, cu unul sau două canale)."),
-            Cusps = Cusps(5, ["mezio-vestibular", "disto-vestibular", "distal", "mezio-lingual", "disto-lingual"],
-                "Cinci cuspizi: trei vestibulari și doi linguali, mai înalți; șanțurile dintre ei desenează un model asemănător literei Y."),
-            Enamel = Note("≈ 2–2,5 mm pe cuspizi",
-                "Smalțul este gros pe cuspizii linguali; fisurile ocluzale adânci fac din acest dinte dintele permanent cel mai des afectat de carie."),
+                "Two wide, well-separated roots: mesial (curved distally, with two canals) and distal (straighter, with one or two canals)."),
+            Cusps = Cusps(5, ["mesiobuccal", "distobuccal", "distal", "mesiolingual", "distolingual"],
+                "Five cusps: three buccal and two taller lingual cusps; the grooves between them draw a Y-like pattern."),
+            Enamel = Note("≈ 2–2.5 mm on the cusps",
+                "The enamel is thick on the lingual cusps; its deep occlusal fissures make this the permanent tooth most often affected by decay."),
             Dentin = Note(null,
-                "Dentina formează un trunchi radicular scurt, iar furcația dintre cele două rădăcini se află la doar câțiva milimetri sub colet."),
+                "The dentin forms a short root trunk, and the furcation between the two roots lies only a few millimeters below the cervical line."),
             Pulp = Note(null,
-                "Camera pulpară are cinci coarne pulpare, cele meziale fiind mai înalte; de obicei pornesc trei canale: două meziale și unul distal (uneori două distale)."),
-            Cementum = Note("până la ≈ 0,2 mm spre apexuri",
-                "Cementul acoperă cele două rădăcini și zona de furcație, vulnerabilă în parodontită."),
+                "The pulp chamber has five pulp horns, the mesial ones being taller; usually three canals start from it: two mesial and one distal (sometimes two distal)."),
+            Cementum = Note("up to ≈ 0.2 mm toward the apices",
+                "Cementum covers the two roots and the furcation area, which is vulnerable in periodontitis."),
             ClinicalNotes =
             [
-                "Este dintele permanent cel mai des afectat de carie și adesea primul pierdut.",
-                "Tratamentul de canal presupune de obicei trei canale, uneori patru.",
-                "Erupe în jurul vârstei de 6 ani în spatele dinților de lapte, așa că părinții îl confundă ușor cu un dinte temporar.",
-                "Sigilarea fisurilor după erupție este una dintre cele mai eficiente măsuri de prevenție.",
+                "It is the permanent tooth most often affected by decay and often the first one lost.",
+                "Root canal treatment usually involves three canals, sometimes four.",
+                "It erupts around age 6 behind the primary teeth, so parents easily mistake it for a baby tooth.",
+                "Sealing the fissures after eruption is one of the most effective preventive measures.",
             ],
-            FunFact = "Este adesea primul dinte permanent care apare în gură — fără să cadă vreun dinte de lapte înaintea lui.",
+            FunFact = "It is often the first permanent tooth to appear, without any baby tooth falling out before it.",
         },
         new()
         {
             Dentition = Dentition.Permanent, Jaw = Jaw.Lower, Position = 7, Kind = ToothKind.SecondMolar,
-            ShortName = "Al doilea molar", PopularName = "Molarul de 12 ani",
+            ShortName = "Second molar", PopularName = "Twelve-year molar",
             Description =
-                "Mai mic și mai simetric decât primul molar inferior, cu patru cuspizi aproape egali, doi vestibulari și doi linguali. " +
-                "Șanțurile ocluzale formează o cruce aproape perfectă. " +
-                "Cele două rădăcini, mezială și distală, sunt mai apropiate și mai înclinate distal decât la primul molar.",
+                "Smaller and more symmetrical than the lower first molar, with four nearly equal cusps, two buccal and two lingual. " +
+                "The occlusal grooves form an almost perfect cross. " +
+                "Its two roots, mesial and distal, are closer together and tilt more distally than on the first molar.",
             Functions =
             [
-                "Macină alimentele",
-                "Preia forțele masticatorii din spatele arcadei",
-                "Susține ocluzia posterioară",
+                "Grinds food",
+                "Takes the chewing forces at the back of the arch",
+                "Supports the back of the bite",
             ],
-            Eruption = "11–13 ani", RootCompletion = "14–15 ani",
+            Eruption = "11–13 years", RootCompletion = "14–15 years",
             Dims = new(7.0, 13.0, 10.5, 8.0, 10.0, 9.0),
             Roots = Roots(2, LowerMolarRoots, "2–3", 3,
-                "Două rădăcini, mezială și distală, mai apropiate și mai paralele decât la primul molar; uneori fuzionează, formând o rădăcină în formă de C."),
+                "Two roots, mesial and distal, closer and more parallel than on the first molar; they sometimes fuse into a C-shaped root."),
             Cusps = Cusps(4, FourCusps,
-                "Patru cuspizi aproape egali; șanțul central și cel vestibulo-lingual se intersectează în formă de cruce."),
-            Enamel = Note("≈ 2 mm pe cuspizi",
-                "Smalțul acoperă patru cuspizi rotunjiți; fisurile în cruce rețin ușor placa bacteriană."),
+                "Four nearly equal cusps; the central groove and the buccolingual groove cross each other."),
+            Enamel = Note("≈ 2 mm on the cusps",
+                "The enamel covers four rounded cusps; the cross-shaped fissures easily hold plaque."),
             Dentin = Note(null,
-                "Trunchiul radicular este mai lung decât la primul molar, iar furcația se află mai departe de colet."),
+                "The root trunk is longer than on the first molar, so the furcation lies farther from the cervical line."),
             Pulp = Note(null,
-                "Camera pulpară are patru coarne pulpare; de obicei trei canale (două meziale și unul distal), iar la rădăcinile fuzionate canalul poate avea formă de C."),
+                "The pulp chamber has four pulp horns; usually three canals (two mesial and one distal), and with fused roots the canal can be C-shaped."),
             ClinicalNotes =
             [
-                "Canalele în formă de C, mai frecvente la unele populații, fac tratamentul endodontic mai dificil.",
-                "Este greu de periat, mai ales pe fața distală.",
-                "După pierderea primului molar, tinde să se încline spre mezial, perturbând ocluzia.",
+                "C-shaped canals, more common in some populations, make root canal treatment harder.",
+                "It is hard to brush, especially on its distal surface.",
+                "After the first molar is lost, it tends to tip mesially and disturb the bite.",
             ],
-            FunFact = "Șanțurile de pe fața lui ocluzală formează o cruce aproape perfectă, după care stomatologii îl recunosc imediat.",
+            FunFact = "The grooves on its occlusal surface form an almost perfect cross, which is how dentists recognize it at a glance.",
         },
         new()
         {
             Dentition = Dentition.Permanent, Jaw = Jaw.Lower, Position = 8, Kind = ToothKind.ThirdMolar,
-            ShortName = "Al treilea molar", PopularName = "Măseaua de minte",
+            ShortName = "Third molar", PopularName = "Wisdom tooth",
             Description =
-                "Ultimul dinte al mandibulei, cu formă variabilă: de obicei o coroană cu patru sau cinci cuspizi și o față ocluzală cu multe șanțuri neregulate. " +
-                "Rădăcinile sunt mai scurte, adesea fuzionate și curbate distal. " +
-                "Lipsa spațiului din spatele arcadei face ca mulți dintre acești dinți să rămână incluși sau parțial erupți.",
+                "The last tooth of the mandible, with a variable shape: usually a crown with four or five cusps and an occlusal surface full of irregular grooves. " +
+                "The roots are shorter, often fused and curved distally. " +
+                "Lack of space at the back of the arch means that many of these teeth stay impacted or only partly erupt.",
             Functions =
             [
-                "Completează suprafața de masticație atunci când erupe corect",
-                "Poate fi folosit ca stâlp de punte sau transplantat în locul unui molar pierdut",
+                "Adds to the chewing surface when it erupts correctly",
+                "Can serve as a bridge abutment or be transplanted to replace a lost molar",
             ],
-            Eruption = "17–21 ani", RootCompletion = "18–25 ani",
+            Eruption = "17–21 years", RootCompletion = "18–25 years",
             Dims = new(7.0, 11.0, 10.0, 7.5, 9.5, 9.0),
             Roots = Roots(2, LowerMolarRoots, "1–3", 2,
-                "De obicei două rădăcini, mezială și distală, scurte, convergente sau fuzionate și curbate distal; apexurile pot ajunge foarte aproape de canalul mandibular."),
+                "Usually two short roots, mesial and distal, convergent or fused and curved distally; the apices can come very close to the mandibular canal."),
             Cusps = Cusps(4, FourCusps,
-                "De obicei patru cuspizi (uneori cinci), cu o față ocluzală plină de șanțuri secundare."),
-            Enamel = Note("≈ 1,5–2 mm",
-                "Smalțul are multe fisuri neregulate; un dinte parțial erupt, acoperit de gingie, se cariază ușor."),
+                "Usually four cusps (sometimes five), with an occlusal surface full of secondary grooves."),
+            Enamel = Note("≈ 1.5–2 mm",
+                "The enamel has many irregular fissures; a partly erupted tooth covered by gum decays easily."),
             Dentin = Note(null,
-                "Rădăcinile scurte, adesea fuzionate, formează o masă conică de dentină."),
+                "The short, often fused roots form a conical mass of dentin."),
             Pulp = Note(null,
-                "Camera pulpară și canalele au o anatomie foarte variabilă, de obicei cu două sau trei canale."),
+                "The pulp chamber and canals vary greatly, usually with two or three canals."),
             ClinicalNotes =
             [
-                "Este dintele care rămâne cel mai des inclus; erupția parțială poate produce pericoronarită, inflamația gingiei din jurul coroanei.",
-                "Apexurile sunt adesea foarte aproape de canalul nervului alveolar inferior, iar extracția poate produce o amorțeală temporară a buzei.",
-                "Poate împinge sau caria fața distală a celui de-al doilea molar.",
+                "It is the tooth most often impacted; partial eruption can cause pericoronitis, an inflammation of the gum around the crown.",
+                "The apices often lie very close to the canal of the inferior alveolar nerve, and an extraction can cause temporary numbness of the lip.",
+                "It can push against or decay the distal surface of the second molar.",
             ],
-            FunFact = "Aproximativ un sfert dintre oameni au cel puțin o măsea de minte inclusă, iar unii nu formează deloc măsele de minte.",
+            FunFact = "About a quarter of people have at least one impacted wisdom tooth, and some never develop wisdom teeth at all.",
         },
     ];
 }

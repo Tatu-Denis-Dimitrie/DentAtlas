@@ -1,6 +1,6 @@
 /**
- * QuizSection (#quiz) — "Testează-ți cunoștințele": a random set of questions from /api/quiz, one at a time,
- * immediate feedback with explanation, final score with a review, "Încearcă din nou" loads a new set.
+ * QuizSection (#quiz): a random set of questions from /api/quiz, one at a time,
+ * immediate feedback with explanation, final score with a review, "Try again" loads a new set.
  */
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { ArrowRight, Brain, Check, Eye, RotateCcw, Sparkles, Trophy, X } from 'lucide-react';
@@ -17,10 +17,10 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 type Phase = 'intro' | 'question' | 'done';
 
 function scoreMessage(pct: number): { title: string; text: string } {
-  if (pct === 100) return { title: 'Perfect!', text: 'Ești un adevărat expert în anatomie dentară. Nicio întrebare nu ți-a scăpat.' };
-  if (pct >= 75) return { title: 'Excelent!', text: 'Știi foarte bine cum sunt alcătuiți dinții. Mai încearcă un set pentru scorul maxim.' };
-  if (pct >= 50) return { title: 'Bine!', text: 'Ai o bază solidă. Mai explorează puțin atlasul și vei răspunde corect la tot.' };
-  return { title: 'Un început bun', text: 'Exploratorul 3D și secțiunea despre straturi te ajută să recuperezi rapid — apoi încearcă din nou.' };
+  if (pct === 100) return { title: 'Perfect!', text: 'You are a true dental anatomy expert. Not a single question got past you.' };
+  if (pct >= 75) return { title: 'Excellent!', text: 'You know very well how teeth are built. Try another set for a perfect score.' };
+  if (pct >= 50) return { title: 'Well done!', text: 'You have a solid base. Explore the atlas a little more and you will get every answer right.' };
+  return { title: 'A good start', text: 'The 3D explorer and the tooth layers section will help you catch up quickly; then try again.' };
 }
 
 export default function QuizSection() {
@@ -31,7 +31,7 @@ export default function QuizSection() {
   const questions = quiz.data ?? [];
   const pendingRestart = useRef(false);
 
-  // After "Încearcă din nou" the new set arrives asynchronously: start it as soon as it is there.
+  // After "Try again" the new set arrives asynchronously: start it as soon as it is there.
   useEffect(() => {
     if (pendingRestart.current && !quiz.loading && quiz.data) {
       pendingRestart.current = false;
@@ -59,19 +59,19 @@ export default function QuizSection() {
       <div className="container sx-rel">
         <SectionHead
           id="quiz"
-          eyebrow="Quiz interactiv"
+          eyebrow="Interactive quiz"
           align="center"
           title={
             <>
-              Testează-ți <span className="gradient-text">cunoștințele</span>
+              Test your <span className="gradient-text">knowledge</span>
             </>
           }
-          lead="Opt întrebări alese la întâmplare despre anatomia, straturile, erupția și numerotarea dinților. Primești explicația după fiecare răspuns."
+          lead="Eight random questions about tooth anatomy, layers, eruption and numbering. You get an explanation after every answer."
         />
 
         <Reveal className="quiz__panel glass" delay={80}>
           {quiz.error && !quiz.data ? (
-            <ErrorState what="întrebările" error={quiz.error} onRetry={quiz.reload} retrying={quiz.loading} />
+            <ErrorState what="the questions" error={quiz.error} onRetry={quiz.reload} retrying={quiz.loading} />
           ) : !quiz.data || (quiz.loading && pendingRestart.current) ? (
             <QuizSkeleton />
           ) : phase === 'intro' ? (
@@ -97,7 +97,7 @@ export default function QuizSection() {
 
 function QuizSkeleton() {
   return (
-    <div className="quiz__skeleton" aria-busy="true" aria-label="Se încarcă întrebările">
+    <div className="quiz__skeleton" aria-busy="true" aria-label="Loading the questions">
       <div className="skeleton" style={{ height: 10, width: '40%' }} />
       <div className="skeleton" style={{ height: 34, width: '85%' }} />
       {LETTERS.map((l) => (
@@ -113,17 +113,17 @@ function Intro({ count, onStart }: { count: number; onStart: () => void }) {
       <span className="quiz__badge" aria-hidden="true">
         <Brain size={30} />
       </span>
-      <h3 className="quiz__intro-title">Cât de bine cunoști dinții?</h3>
+      <h3 className="quiz__intro-title">How well do you know your teeth?</h3>
       <p className="quiz__intro-text">
-        {count} întrebări · 5 categorii: Anatomie, Straturi, Erupție, Numerotare și Funcții. Poți răspunde și cu tastele 1–4.
+        {count} questions · 5 categories: Anatomy, Layers, Eruption, Numbering and Functions. You can also answer with the keys 1–4.
       </p>
-      <ul className="quiz__cats" aria-label="Categorii">
-        {['Anatomie', 'Straturi', 'Erupție', 'Numerotare', 'Funcții'].map((c) => (
+      <ul className="quiz__cats" aria-label="Categories">
+        {['Anatomy', 'Layers', 'Eruption', 'Numbering', 'Functions'].map((c) => (
           <li key={c}>{c}</li>
         ))}
       </ul>
       <button type="button" className="btn btn-primary btn-lg" onClick={onStart}>
-        Începe quiz-ul
+        Start the quiz
         <ArrowRight size={18} aria-hidden="true" />
       </button>
     </div>
@@ -166,13 +166,13 @@ function QuestionView({ q, index, total, answer, onAnswer, onNext }: QuestionPro
     <div className="quiz__q" onKeyDown={onKeyDown}>
       <div className="quiz__progress">
         <span className="quiz__count">
-          Întrebarea <strong>{index + 1}</strong> din {total}
+          Question <strong>{index + 1}</strong> of {total}
         </span>
         <span className="quiz__cat">{q.category}</span>
         <div
           className="quiz__bar"
           role="progressbar"
-          aria-label="Progresul quiz-ului"
+          aria-label="Quiz progress"
           aria-valuemin={0}
           aria-valuemax={total}
           aria-valuenow={index + (answered ? 1 : 0)}
@@ -183,7 +183,7 @@ function QuestionView({ q, index, total, answer, onAnswer, onNext }: QuestionPro
 
       <h3 className="quiz__question">{q.question}</h3>
 
-      <div className="quiz__options" role="group" aria-label="Variante de răspuns">
+      <div className="quiz__options" role="group" aria-label="Answer options">
         {q.options.map((opt, i) => {
           const isCorrect = i === q.correctIndex;
           const chosen = answer === i;
@@ -220,18 +220,18 @@ function QuestionView({ q, index, total, answer, onAnswer, onNext }: QuestionPro
           <div className={cx('quiz__explain', correct ? 'is-correct' : 'is-wrong')}>
             <p className="quiz__verdict">
               {correct ? <Sparkles size={17} aria-hidden="true" /> : <X size={17} aria-hidden="true" />}
-              {correct ? 'Corect!' : `Greșit — răspunsul corect: ${q.options[q.correctIndex]}`}
+              {correct ? 'Correct!' : `Wrong. The correct answer is: ${q.options[q.correctIndex]}`}
             </p>
             <p className="quiz__explain-text">{q.explanation}</p>
             <div className="quiz__actions">
               {q.relatedFdi != null && (
                 <button type="button" className="btn btn-ghost btn-sm" onClick={() => store.selectTooth(q.relatedFdi!)}>
                   <Eye size={15} aria-hidden="true" />
-                  Vezi dintele
+                  View the tooth
                 </button>
               )}
               <button ref={nextRef} type="button" className="btn btn-primary btn-sm" onClick={onNext}>
-                {last ? 'Vezi rezultatul' : 'Următoarea întrebare'}
+                {last ? 'See the result' : 'Next question'}
                 <ArrowRight size={16} aria-hidden="true" />
               </button>
             </div>
@@ -281,7 +281,7 @@ function Result({
         <div className="quiz__score-text">
           <strong>{pct}%</strong>
           <span>
-            {score} din {total}
+            {score} of {total}
           </span>
         </div>
       </div>
@@ -293,15 +293,15 @@ function Result({
         <p>{msg.text}</p>
         <button type="button" className="btn btn-primary" onClick={onRestart}>
           <RotateCcw size={16} aria-hidden="true" />
-          Încearcă din nou
+          Try again
         </button>
       </div>
-      <ol className="quiz__review" aria-label="Recapitularea răspunsurilor">
+      <ol className="quiz__review" aria-label="Answer review">
         {questions.map((q, i) => {
           const ok = answers[i] === q.correctIndex;
           return (
             <li key={q.id} className={ok ? 'is-correct' : 'is-wrong'}>
-              <span className="quiz__review-icon" aria-label={ok ? 'Corect' : 'Greșit'}>
+              <span className="quiz__review-icon" aria-label={ok ? 'Correct' : 'Wrong'}>
                 {ok ? <Check size={14} /> : <X size={14} />}
               </span>
               <span className="quiz__review-q">{q.question}</span>

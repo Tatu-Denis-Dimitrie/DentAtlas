@@ -13,15 +13,15 @@ import { useSlidingIndicator, type IndicatorRect } from '../ui/useSlidingIndicat
 import './Navbar.css';
 
 const LINKS = [
-  { id: 'explorare', label: 'Explorează' },
-  { id: 'anatomie', label: 'Anatomie' },
-  { id: 'tipuri', label: 'Tipuri' },
-  { id: 'numerotare', label: 'Numerotare' },
+  { id: 'explore', label: 'Explore' },
+  { id: 'anatomy', label: 'Anatomy' },
+  { id: 'types', label: 'Types' },
+  { id: 'numbering', label: 'Numbering' },
   { id: 'quiz', label: 'Quiz' },
 ] as const;
 
 /** All page sections in document order (docs/SPEC.md §5.5). */
-const SECTION_IDS = ['acasa', 'explorare', 'anatomie', 'tipuri', 'numerotare', 'curiozitati', 'quiz'] as const;
+const SECTION_IDS = ['home', 'explore', 'anatomy', 'types', 'numbering', 'facts', 'quiz'] as const;
 
 /** Id of the section crossing a thin band ~40% down the viewport. */
 function useActiveSection(): string | null {
@@ -128,7 +128,7 @@ export default function Navbar() {
       <div className="container nav__inner">
         <Logo onClick={close} />
 
-        <nav className="nav__links" aria-label="Navigare principală">
+        <nav className="nav__links" aria-label="Main navigation">
           <div ref={trackRef} className="nav__track">
             {pill && (
               <span
@@ -150,8 +150,8 @@ export default function Navbar() {
         </nav>
 
         <div className="nav__actions">
-          <a className="btn btn-primary btn-sm nav__cta" href="#explorare">
-            Începe explorarea
+          <a className="btn btn-primary btn-sm nav__cta" href="#explore">
+            Start exploring
             <ArrowRight size={15} aria-hidden="true" />
           </a>
           <button
@@ -160,7 +160,7 @@ export default function Navbar() {
             className="nav__burger"
             aria-expanded={menuOpen}
             aria-controls="nav-menu"
-            aria-label={menuOpen ? 'Închide meniul' : 'Deschide meniul'}
+            aria-label={menuOpen ? 'Close the menu' : 'Open the menu'}
             onClick={() => setMenuOpen((o) => !o)}
           >
             <span className="nav__burger-lines" aria-hidden="true">
@@ -175,7 +175,7 @@ export default function Navbar() {
       <span className="nav__progress" aria-hidden="true" />
 
       <div id="nav-menu" className="nav__menu" data-open={menuOpen} inert={!menuOpen}>
-        <nav aria-label="Navigare mobilă">
+        <nav aria-label="Mobile navigation">
           <ul className="nav__menu-list">
             {LINKS.map((l, i) => (
               <li key={l.id} style={{ '--i': i } as CSSProperties}>
@@ -192,8 +192,8 @@ export default function Navbar() {
             ))}
           </ul>
         </nav>
-        <a className="btn btn-primary btn-lg nav__menu-cta" href="#explorare" onClick={close}>
-          Începe explorarea
+        <a className="btn btn-primary btn-lg nav__menu-cta" href="#explore" onClick={close}>
+          Start exploring
           <ArrowRight size={18} aria-hidden="true" />
         </a>
       </div>

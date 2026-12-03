@@ -48,7 +48,7 @@ public class ApiTests(WebApplicationFactory<Program> factory) : IClassFixture<We
         Assert.Equal("right", t.GetProperty("side").GetString());
         Assert.Equal("molar", t.GetProperty("type").GetString());
         Assert.Equal("first-molar", t.GetProperty("kind").GetString());
-        Assert.Equal("Primul molar superior drept", t.GetProperty("name").GetString());
+        Assert.Equal("Upper right first molar", t.GetProperty("name").GetString());
         Assert.Equal(JsonValueKind.Null, t.GetProperty("exfoliation").ValueKind);
         Assert.Equal(3, t.GetProperty("roots").GetProperty("count").GetInt32());
         Assert.True(t.GetProperty("dimensions").GetProperty("totalLength").GetDouble() > 20);
@@ -59,12 +59,12 @@ public class ApiTests(WebApplicationFactory<Program> factory) : IClassFixture<We
     }
 
     [Fact]
-    public async Task Json_does_not_escape_diacritics_or_palmer_symbols()
+    public async Task Json_does_not_escape_unicode_symbols()
     {
         var body = await _client.GetStringAsync("/api/teeth/26");
 
-        Assert.Contains("„", body);
-        Assert.Contains("stâng", body);
+        Assert.Contains("–", body);
+        Assert.Contains("Upper left first molar", body);
         Assert.Contains("└6", body);
         Assert.DoesNotContain("\\u", body);
     }

@@ -49,7 +49,7 @@ export function SectionHead({ id, eyebrow, title, lead, align = 'left', children
 }
 
 export interface ErrorStateProps {
-  /** What failed to load, e.g. „straturile dintelui”. */
+  /** What failed to load, e.g. "the tooth layers". */
   what: string;
   error?: Error;
   onRetry: () => void;
@@ -63,11 +63,11 @@ export function ErrorState({ what, error, onRetry, retrying, className }: ErrorS
       <span className="sx-error__icon" aria-hidden="true">
         <CloudOff size={22} />
       </span>
-      <p className="sx-error__title">Nu am putut încărca {what}.</p>
+      <p className="sx-error__title">Could not load {what}.</p>
       {error?.message ? <p className="sx-error__msg">{error.message}</p> : null}
       <button type="button" className="btn btn-sm" onClick={onRetry} disabled={retrying}>
         <RefreshCw size={15} aria-hidden="true" className={cx(retrying && 'sx-spin')} />
-        Reîncearcă
+        Try again
       </button>
     </div>
   );

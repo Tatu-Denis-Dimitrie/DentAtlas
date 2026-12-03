@@ -25,14 +25,14 @@ import './ToothDrawer.css';
 type ViewerTab = '3d' | '2d';
 
 const CUT_OPTIONS: readonly SegmentedOption<CutMode>[] = [
-  { value: 'none', label: 'Fără' },
-  { value: 'buccolingual', label: 'Vestibulo-orală', title: 'Secțiune vestibulo-orală (de la obraz spre limbă)' },
-  { value: 'mesiodistal', label: 'Mezio-distală', title: 'Secțiune mezio-distală (de la un dinte vecin la celălalt)' },
+  { value: 'none', label: 'None' },
+  { value: 'buccolingual', label: 'Buccolingual', title: 'Buccolingual section (from cheek to tongue)' },
+  { value: 'mesiodistal', label: 'Mesiodistal', title: 'Mesiodistal section (from one neighboring tooth to the other)' },
 ];
 
 const TABS = [
-  { value: '3d' as const, label: 'Model 3D', icon: <Box size={15} /> },
-  { value: '2d' as const, label: 'Secțiune 2D', icon: <ScanLine size={15} /> },
+  { value: '3d' as const, label: '3D model', icon: <Box size={15} /> },
+  { value: '2d' as const, label: '2D section', icon: <ScanLine size={15} /> },
 ];
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -140,21 +140,21 @@ function DrawerShell({ fdi, closing }: { fdi: number; closing: boolean }) {
                 <p className="drawer__kicker">
                   <span className="type-chip">{TYPE_LABELS[tooth.type].singular}</span>
                   <span>{locationLabel(tooth)}</span>
-                  <span className="drawer__dent">{tooth.dentition === 'primary' ? 'Dinte temporar' : 'Dinte permanent'}</span>
+                  <span className="drawer__dent">{tooth.dentition === 'primary' ? 'Primary tooth' : 'Permanent tooth'}</span>
                 </p>
                 <h2 id={titleId} className="drawer__title">
                   {tooth.name}
                 </h2>
-                {tooth.popularName && <p className="drawer__popular">„{tooth.popularName}”</p>}
+                {tooth.popularName && <p className="drawer__popular">“{tooth.popularName}”</p>}
               </>
             ) : (
               <h2 id={titleId} className="drawer__title">
-                Dintele {fdi}
+                Tooth {fdi}
               </h2>
             )}
           </div>
           {tooth && (
-            <div className="drawer__badges" aria-label="Numărul dintelui în cele trei sisteme">
+            <div className="drawer__badges" aria-label="Tooth number in the three systems">
               {(['fdi', 'universal', 'palmer'] as const).map((sys) => (
                 <button
                   key={sys}
@@ -162,7 +162,7 @@ function DrawerShell({ fdi, closing }: { fdi: number; closing: boolean }) {
                   className={cx('drawer__badge', numbering === sys && 'is-active')}
                   onClick={() => store.setNumbering(sys)}
                   aria-pressed={numbering === sys}
-                  title={`Folosește sistemul ${NUMBERING_LABELS[sys].name}`}
+                  title={`Use the ${NUMBERING_LABELS[sys].name} system`}
                 >
                   <span>{NUMBERING_LABELS[sys].short}</span>
                   <strong className="mono">{sys === 'fdi' ? tooth.fdi : sys === 'universal' ? tooth.universal : tooth.palmer}</strong>
@@ -171,24 +171,24 @@ function DrawerShell({ fdi, closing }: { fdi: number; closing: boolean }) {
             </div>
           )}
           <div className="drawer__nav">
-            <IconButton label="Dintele anterior" tooltipText="Dintele anterior (←)" icon={<ChevronLeft />} onClick={() => go(-1)} disabled={siblings.length === 0} />
-            <IconButton label="Dintele următor" tooltipText="Dintele următor (→)" icon={<ChevronRight />} onClick={() => go(1)} disabled={siblings.length === 0} />
-            <IconButton className="drawer__close" label="Închide" tooltipText="Închide (Esc)" icon={<X />} variant="solid" onClick={() => store.selectTooth(null)} />
+            <IconButton label="Previous tooth" tooltipText="Previous tooth (←)" icon={<ChevronLeft />} onClick={() => go(-1)} disabled={siblings.length === 0} />
+            <IconButton label="Next tooth" tooltipText="Next tooth (→)" icon={<ChevronRight />} onClick={() => go(1)} disabled={siblings.length === 0} />
+            <IconButton className="drawer__close" label="Close" tooltipText="Close (Esc)" icon={<X />} variant="solid" onClick={() => store.selectTooth(null)} />
           </div>
         </header>
 
         {!tooth ? (
           <div className="drawer__loading">
             {all.error ? (
-              <p className="muted">Datele dintelui nu au putut fi încărcate.</p>
+              <p className="muted">The tooth data could not be loaded.</p>
             ) : (
-              <LoadingState label="Se încarcă dintele…" />
+              <LoadingState label="Loading the tooth…" />
             )}
           </div>
         ) : (
           <div className="drawer__body">
-            <section className="drawer__viewer" aria-label="Vizualizare">
-              <TabList items={TABS} value={tab} onChange={setTab} ariaLabel="Tipul vizualizării" idBase="drawer-view" className="drawer__tabs" />
+            <section className="drawer__viewer" aria-label="Viewer">
+              <TabList items={TABS} value={tab} onChange={setTab} ariaLabel="View type" idBase="drawer-view" className="drawer__tabs" />
               <TabPanel idBase="drawer-view" value={tab} className="drawer__stage">
                 <WidgetBoundary resetKeys={[tooth.fdi, tab]}>
                   <Suspense fallback={<div className="drawer__stage-skel skeleton" aria-hidden="true" />}>
@@ -204,7 +204,7 @@ function DrawerShell({ fdi, closing }: { fdi: number; closing: boolean }) {
               </TabPanel>
               <ViewerToolbar tab={tab} />
             </section>
-            <aside className="drawer__info" aria-label="Informații despre dinte">
+            <aside className="drawer__info" aria-label="Tooth information">
               <LayerPanel tooth={tooth} />
               <InfoCards tooth={tooth} />
             </aside>
@@ -220,15 +220,15 @@ function ViewerToolbar({ tab }: { tab: ViewerTab }) {
   const reduced = usePrefersReducedMotion();
   const in3d = tab === '3d';
   return (
-    <div className="drawer__toolbar" role="group" aria-label="Opțiunile vizualizării">
+    <div className="drawer__toolbar" role="group" aria-label="Viewer options">
       {in3d ? (
         <>
           <div className="drawer__tool drawer__tool--cut">
-            <span className="drawer__tool-caption">Secțiune</span>
-            <Segmented options={CUT_OPTIONS} value={viewer.cut} onChange={(cut) => store.setViewer({ cut, cutOffset: 0 })} ariaLabel="Planul de secțiune" size="sm" />
+            <span className="drawer__tool-caption">Section</span>
+            <Segmented options={CUT_OPTIONS} value={viewer.cut} onChange={(cut) => store.setViewer({ cut, cutOffset: 0 })} ariaLabel="Section plane" size="sm" />
           </div>
           <Slider
-            label="Poziția secțiunii"
+            label="Section position"
             value={viewer.cutOffset}
             min={-1}
             max={1}
@@ -236,19 +236,19 @@ function ViewerToolbar({ tab }: { tab: ViewerTab }) {
             centered
             disabled={viewer.cut === 'none'}
             onChange={(v) => store.setViewer({ cutOffset: v })}
-            format={(v) => (Math.abs(v) < 0.01 ? 'prin canale' : `${v > 0 ? '+' : '−'}${Math.round(Math.abs(v) * 100)}%`)}
+            format={(v) => (Math.abs(v) < 0.01 ? 'through the canals' : `${v > 0 ? '+' : '−'}${Math.round(Math.abs(v) * 100)}%`)}
             className="drawer__slider"
           />
           <div className="drawer__switches">
-            <Switch size="sm" checked={viewer.xray} onChange={(xray) => store.setViewer({ xray })} label="Raze X" icon={<Sparkles size={14} />} />
+            <Switch size="sm" checked={viewer.xray} onChange={(xray) => store.setViewer({ xray })} label="X-ray" icon={<Sparkles size={14} />} />
             <Switch
               size="sm"
               checked={viewer.autoRotate && !reduced}
               disabled={reduced}
               onChange={(autoRotate) => store.setViewer({ autoRotate })}
-              label="Auto-rotire"
+              label="Auto-rotate"
               icon={<RotateCcw size={14} />}
-              title={reduced ? 'Dezactivată: sistemul tău preferă mai puțină mișcare' : undefined}
+              title={reduced ? 'Disabled: your system prefers reduced motion' : undefined}
             />
             <button type="button" className="btn btn-sm drawer__reset" onClick={() => store.resetViewer()}>
               <RotateCcw size={14} aria-hidden="true" />
@@ -259,7 +259,7 @@ function ViewerToolbar({ tab }: { tab: ViewerTab }) {
       ) : (
         <p className="drawer__tool-note">
           <Layers size={15} aria-hidden="true" />
-          Treci cu mouse-ul peste ilustrație pentru numele fiecărui strat; click îl evidențiază în listă.
+          Hover over the illustration to see the name of each layer; click a layer to highlight it in the list.
         </p>
       )}
     </div>

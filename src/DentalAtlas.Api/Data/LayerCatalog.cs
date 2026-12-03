@@ -3,213 +3,213 @@ using DentalAtlas.Api.Models;
 
 namespace DentalAtlas.Api.Data;
 
-/// <summary>The 9 anatomical layers, ordered from the outermost (gingiva) to the innermost (nerves). Colours: docs/SPEC.md §4.3.</summary>
+/// <summary>The 9 anatomical layers, ordered from the outermost (gingiva) to the innermost (nerves). Colors: docs/SPEC.md §4.3.</summary>
 public static class LayerCatalog
 {
     public static IReadOnlyList<ToothLayer> All { get; } =
     [
-        new(LayerKey.Gingiva, "Gingie", "Gingiva", LayerCategory.Support, "#e7848f", 1,
-            ShortDescription: "Mucoasa roz care învelește osul alveolar și înconjoară coletul dinților.",
+        new(LayerKey.Gingiva, "Gingiva", "Gingiva", LayerCategory.Support, "#e7848f", 1,
+            ShortDescription: "The pink mucosa that covers the alveolar bone and surrounds the necks of the teeth.",
             Description:
-                "Gingia este partea mucoasei bucale care acoperă procesele alveolare și se atașează de coletul dinților. " +
-                "Se împarte în gingie liberă, care formează marginea din jurul dintelui și delimitează sulcusul gingival, și gingie atașată, fixată ferm de os. " +
-                "Epiteliul ei keratinizat rezistă frecării din timpul masticației. O gingie sănătoasă este roz-pal, fermă și nu sângerează la periaj.",
-            Composition: "Epiteliu pavimentos stratificat keratinizat și țesut conjunctiv dens, bogat în fibre de colagen.",
-            Thickness: "Sulcus gingival de 0,5–3 mm; gingia atașată are o lățime de 1–9 mm.",
+                "The gingiva is the part of the oral mucosa that covers the alveolar processes and attaches to the necks of the teeth. " +
+                "It consists of the free gingiva, which forms the margin around the tooth and borders the gingival sulcus, and the attached gingiva, firmly bound to the bone. " +
+                "Its keratinized epithelium withstands the friction of chewing. Healthy gingiva is pale pink, firm and does not bleed when brushed.",
+            Composition: "Keratinized stratified squamous epithelium over dense connective tissue rich in collagen fibers.",
+            Thickness: "Gingival sulcus 0.5–3 mm deep; attached gingiva 1–9 mm wide.",
             Functions:
             [
-                "Sigilează joncțiunea dintre dinte și os prin atașamentul epitelial",
-                "Protejează osul alveolar de bacterii și traumatisme",
-                "Rezistă forțelor de frecare din masticație",
+                "Seals the junction between tooth and bone through the epithelial attachment",
+                "Protects the alveolar bone from bacteria and injury",
+                "Withstands the friction of chewing",
             ],
             Facts:
             [
-                "Sângerarea la periaj este cel mai frecvent semn al gingivitei, o inflamație reversibilă.",
-                "Aspectul fin punctat, „de coajă de portocală”, al gingiei atașate este un semn de sănătate.",
-                "Parodontita netratată, stadiul avansat al bolii gingivale, este o cauză majoră de pierdere a dinților la adulți.",
+                "Bleeding when brushing is the most common sign of gingivitis, a reversible inflammation.",
+                "The finely dimpled, \"orange peel\" texture of the attached gingiva is a sign of health.",
+                "Untreated periodontitis, the advanced stage of gum disease, is a major cause of tooth loss in adults.",
             ]),
 
-        new(LayerKey.Bone, "Os alveolar", "Processus alveolaris", LayerCategory.Support, "#d8c8ad", 2,
-            ShortDescription: "Osul maxilarelor în care sunt ancorate rădăcinile dinților.",
+        new(LayerKey.Bone, "Alveolar bone", "Processus alveolaris", LayerCategory.Support, "#d8c8ad", 2,
+            ShortDescription: "The bone of the jaws in which the roots of the teeth are anchored.",
             Description:
-                "Procesul alveolar este porțiunea maxilarului și a mandibulei care conține alveolele dentare, cavitățile în care stau rădăcinile. " +
-                "Peretele alveolei (lamina dura) este un os compact subțire, străbătut de fibrele ligamentului parodontal, iar între alveole se află os spongios, cu trabecule. " +
-                "Osul alveolar există doar cât timp există dinți: după o extracție se resoarbe treptat. " +
-                "Remodelarea lui continuă face posibilă deplasarea dinților în tratamentul ortodontic.",
-            Composition: "Aproximativ 60% minerale (hidroxiapatită), 25% matrice organică (în principal colagen de tip I) și 15% apă.",
-            Thickness: "Lamina dura are 0,1–0,4 mm; procesul alveolar se întinde pe toată lungimea rădăcinilor.",
+                "The alveolar process is the part of the maxilla and mandible that holds the dental sockets, the cavities in which the roots sit. " +
+                "The socket wall (lamina dura) is a thin layer of compact bone pierced by the fibers of the periodontal ligament, and between the sockets lies spongy, trabecular bone. " +
+                "Alveolar bone exists only as long as there are teeth: after an extraction it gradually resorbs. " +
+                "Its constant remodeling is what makes it possible to move teeth with orthodontic treatment.",
+            Composition: "About 60% minerals (hydroxyapatite), 25% organic matrix (mainly type I collagen) and 15% water.",
+            Thickness: "The lamina dura is 0.1–0.4 mm thick; the alveolar process spans the full length of the roots.",
             Functions:
             [
-                "Ancorează rădăcinile prin intermediul ligamentului parodontal",
-                "Distribuie și absoarbe forțele masticatorii",
-                "Adăpostește vasele și nervii care intră în dinți",
-                "Se remodelează după forțele care acționează asupra lui (de exemplu, în ortodonție)",
+                "Anchors the roots through the periodontal ligament",
+                "Distributes and absorbs chewing forces",
+                "Houses the vessels and nerves that enter the teeth",
+                "Remodels according to the forces acting on it (for example in orthodontics)",
             ],
             Facts:
             [
-                "Pe radiografii, lamina dura apare ca o linie albă continuă în jurul rădăcinii.",
-                "După pierderea unui dinte, creasta alveolară își poate pierde până la jumătate din lățime în primul an.",
-                "Implanturile dentare se bazează pe osteointegrare: osul crește direct pe suprafața titanului.",
+                "On X-rays, the lamina dura shows as a continuous white line around the root.",
+                "After a tooth is lost, the alveolar ridge can lose up to half of its width in the first year.",
+                "Dental implants rely on osseointegration: bone grows directly onto the titanium surface.",
             ]),
 
-        new(LayerKey.Pdl, "Ligament parodontal", "Ligamentum periodontale", LayerCategory.Support, "#f4a7b9", 3,
-            ShortDescription: "Țesutul fibros care leagă rădăcina de os și amortizează forțele.",
+        new(LayerKey.Pdl, "Periodontal ligament", "Ligamentum periodontale", LayerCategory.Support, "#f4a7b9", 3,
+            ShortDescription: "The fibrous tissue that ties the root to the bone and cushions forces.",
             Description:
-                "Ligamentul parodontal (desmodonțiul) este un strat subțire de țesut conjunctiv care ocupă spațiul dintre cementul rădăcinii și osul alveolar. " +
-                "Fibrele sale de colagen se inseră la un capăt în cement și la celălalt în os (fibrele Sharpey), suspendând practic dintele în alveolă. " +
-                "Funcționează ca un amortizor și conține receptori care ne permit să simțim cât de tare mușcăm. " +
-                "Datorită lui, dinții au o mobilitate fiziologică foarte mică.",
-            Composition: "Fibre de colagen (în principal de tip I și III), fibroblaste, celule de apărare, vase de sânge, terminații nervoase și substanță fundamentală.",
-            Thickness: "0,15–0,38 mm, cel mai subțire în treimea mijlocie a rădăcinii.",
+                "The periodontal ligament is a thin layer of connective tissue that fills the space between the root cementum and the alveolar bone. " +
+                "Its collagen fibers are embedded at one end in the cementum and at the other in the bone (Sharpey's fibers), effectively suspending the tooth in its socket. " +
+                "It works as a shock absorber and contains receptors that let us sense how hard we bite. " +
+                "Thanks to it, teeth have a very small physiological mobility.",
+            Composition: "Collagen fibers (mainly types I and III), fibroblasts, defense cells, blood vessels, nerve endings and ground substance.",
+            Thickness: "0.15–0.38 mm, thinnest in the middle third of the root.",
             Functions:
             [
-                "Fixează dintele în alveolă",
-                "Amortizează și distribuie forțele de masticație",
-                "Oferă propriocepție — simțul presiunii la mușcare",
-                "Hrănește cementul și participă la remodelarea osului",
+                "Holds the tooth in its socket",
+                "Cushions and distributes chewing forces",
+                "Provides proprioception, the sense of pressure when biting",
+                "Nourishes the cementum and takes part in bone remodeling",
             ],
             Facts:
             [
-                "Aparatele ortodontice funcționează prin acest ligament: presiunea declanșează resorbția osului pe o parte și formarea lui pe cealaltă.",
-                "Un dinte sănătos se mișcă fiziologic cu 0,1–0,2 mm datorită ligamentului parodontal.",
-                "Pe radiografie, spațiul ligamentului apare ca o linie întunecată subțire între rădăcină și lamina dura.",
+                "Orthodontic appliances work through this ligament: pressure triggers bone resorption on one side and bone formation on the other.",
+                "A healthy tooth can move 0.1–0.2 mm thanks to the periodontal ligament.",
+                "On X-rays, the ligament space shows as a thin dark line between the root and the lamina dura.",
             ]),
 
-        new(LayerKey.Cementum, "Cement", "Cementum", LayerCategory.Hard, "#cfae72", 4,
-            ShortDescription: "Țesutul mineralizat care acoperă rădăcina dintelui.",
+        new(LayerKey.Cementum, "Cementum", "Cementum", LayerCategory.Hard, "#cfae72", 4,
+            ShortDescription: "The mineralized tissue that covers the root of the tooth.",
             Description:
-                "Cementul este un țesut dur, asemănător osului, care învelește dentina rădăcinii de la joncțiunea smalț–cement până la apex. " +
-                "În el se ancorează fibrele ligamentului parodontal, care leagă dintele de os. " +
-                "În treimea cervicală este acelular, iar spre apex devine celular, conținând cementocite. " +
-                "Spre deosebire de os, nu are vase de sânge și se remodelează foarte puțin, dar se depune toată viața, compensând uzura.",
-            Composition: "Aproximativ 45–50% minerale (hidroxiapatită); restul este matrice organică, în principal colagen, și apă.",
-            Thickness: "20–50 µm la colet, până la 150–200 µm (sau mai mult) la apex.",
+                "Cementum is a hard, bone-like tissue that covers the root dentin from the cemento-enamel junction to the apex. " +
+                "The fibers of the periodontal ligament are anchored in it, tying the tooth to the bone. " +
+                "In the cervical third it is acellular, while toward the apex it becomes cellular and contains cementocytes. " +
+                "Unlike bone, it has no blood vessels and barely remodels, but it keeps being laid down throughout life, compensating for wear.",
+            Composition: "About 45–50% minerals (hydroxyapatite); the rest is organic matrix, mainly collagen, and water.",
+            Thickness: "20–50 µm at the neck, up to 150–200 µm (or more) at the apex.",
             Functions:
             [
-                "Ancorează fibrele ligamentului parodontal",
-                "Protejează dentina rădăcinii",
-                "Compensează uzura ocluzală prin depunere continuă la apex",
-                "Repară mici resorbții ale rădăcinii",
+                "Anchors the fibers of the periodontal ligament",
+                "Protects the root dentin",
+                "Compensates for occlusal wear by continuous deposition at the apex",
+                "Repairs small root resorptions",
             ],
             Facts:
             [
-                "La joncțiunea smalț–cement, cementul acoperă puțin smalțul în aproximativ 60% din cazuri, îl întâlnește cap la cap în 30% și lasă dentina expusă în 10%.",
-                "Depunerea excesivă de cement (hipercementoza) îngroașă apexul și poate complica extracția.",
-                "Cementul este mai moale decât dentina, de aceea se uzează ușor la un periaj agresiv.",
+                "At the cemento-enamel junction, cementum slightly overlaps the enamel in about 60% of cases, meets it edge to edge in 30% and leaves the dentin exposed in 10%.",
+                "Excessive cementum deposition (hypercementosis) thickens the apex and can complicate extraction.",
+                "Cementum is softer than dentin, which is why it wears easily with aggressive brushing.",
             ]),
 
-        new(LayerKey.Enamel, "Smalț", "Enamelum", LayerCategory.Hard, "#f4f0e6", 5,
-            ShortDescription: "Învelișul exterior al coroanei — cel mai dur țesut din corpul uman.",
+        new(LayerKey.Enamel, "Enamel", "Enamelum", LayerCategory.Hard, "#f4f0e6", 5,
+            ShortDescription: "The outer covering of the crown, the hardest tissue in the human body.",
             Description:
-                "Smalțul acoperă coroana dintelui și este cel mai mineralizat și mai dur țesut din organism. " +
-                "Este format din milioane de prisme de hidroxiapatită, orientate aproximativ perpendicular pe suprafață, care îi dau rezistență la uzură. " +
-                "Nu conține celule, vase sau nervi, așa că nu doare și nu se poate regenera după ce a fost distrus. " +
-                "Se poate însă remineraliza superficial, cu ajutorul salivei și al fluorului.",
-            Composition: "~96% minerale (cristale de hidroxiapatită), ~3% apă și ~1% matrice organică (amelogenine, enameline).",
-            Thickness: "Până la 2–2,5 mm pe cuspizi și pe marginea incizală, subțiindu-se până la zero la colet; ~1 mm la dinții temporari.",
+                "Enamel covers the crown of the tooth and is the most mineralized and hardest tissue in the body. " +
+                "It is made of millions of hydroxyapatite prisms, oriented roughly perpendicular to the surface, which give it its resistance to wear. " +
+                "It contains no cells, vessels or nerves, so it does not hurt and cannot regenerate once destroyed. " +
+                "It can, however, remineralize superficially with the help of saliva and fluoride.",
+            Composition: "About 96% minerals (hydroxyapatite crystals), 3% water and 1% organic matrix (amelogenins, enamelins).",
+            Thickness: "Up to 2–2.5 mm on the cusps and incisal edge, thinning to zero at the neck; about 1 mm in primary teeth.",
             Functions:
             [
-                "Protejează dentina și pulpa de forțe, temperaturi și acizi",
-                "Rezistă uzurii din masticație",
-                "Dă dinților aspectul lucios și translucid",
+                "Protects the dentin and pulp from forces, temperature and acids",
+                "Resists the wear of chewing",
+                "Gives teeth their glossy, translucent look",
             ],
             Facts:
             [
-                "Culoarea dinților vine în mare parte din dentina gălbuie, care se vede prin smalțul translucid.",
-                "Fluorul transformă hidroxiapatita în fluorapatită, mai rezistentă la acizii produși de bacterii.",
-                "Smalțul este format de ameloblaste, celule care dispar după erupția dintelui — de aceea nu se poate reface.",
+                "The color of teeth comes largely from the yellowish dentin seen through the translucent enamel.",
+                "Fluoride turns hydroxyapatite into fluorapatite, which better resists the acids produced by bacteria.",
+                "Enamel is formed by ameloblasts, cells that disappear after the tooth erupts, which is why it cannot be rebuilt.",
             ]),
 
-        new(LayerKey.Dentin, "Dentină", "Dentinum", LayerCategory.Hard, "#e9c98b", 6,
-            ShortDescription: "Țesutul gălbui care formează grosul dintelui, sub smalț și cement.",
+        new(LayerKey.Dentin, "Dentin", "Dentinum", LayerCategory.Hard, "#e9c98b", 6,
+            ShortDescription: "The yellowish tissue that forms the bulk of the tooth, under the enamel and cementum.",
             Description:
-                "Dentina formează cea mai mare parte a dintelui și înconjoară pulpa, fiind acoperită de smalț în coroană și de cement în rădăcină. " +
-                "Este străbătută de milioane de tubuli dentinari, canale microscopice care pornesc de la pulpă și conțin prelungirile odontoblastelor și lichid. " +
-                "Când dentina este expusă, mișcarea acestui lichid stimulează nervii și produce sensibilitate (teoria hidrodinamică). " +
-                "Spre deosebire de smalț, dentina se formează toată viața: dentina secundară și cea reparatorie îngustează treptat camera pulpară.",
-            Composition: "~70% minerale (hidroxiapatită), ~20% matrice organică (în principal colagen de tip I) și ~10% apă.",
-            Thickness: "De obicei 2–3,5 mm; crește cu vârsta prin depunerea de dentină secundară.",
+                "Dentin forms most of the tooth and surrounds the pulp; it is covered by enamel in the crown and by cementum in the root. " +
+                "It is crossed by millions of dentinal tubules, microscopic channels that start at the pulp and contain fluid and the extensions of the odontoblasts. " +
+                "When dentin is exposed, movement of this fluid stimulates the nerves and causes sensitivity (the hydrodynamic theory). " +
+                "Unlike enamel, dentin forms throughout life: secondary and reparative dentin gradually narrow the pulp chamber.",
+            Composition: "About 70% minerals (hydroxyapatite), 20% organic matrix (mainly type I collagen) and 10% water.",
+            Thickness: "Usually 2–3.5 mm; it increases with age as secondary dentin is laid down.",
             Functions:
             [
-                "Susține smalțul și, fiind mai elastică, îl ferește de fisuri",
-                "Protejează pulpa",
-                "Transmite stimulii spre nervii pulpei",
-                "Se repară parțial prin dentină reparatorie, ca răspuns la carii sau uzură",
+                "Supports the enamel and, being more elastic, protects it from cracking",
+                "Protects the pulp",
+                "Transmits stimuli to the nerves of the pulp",
+                "Partly repairs itself with reparative dentin in response to decay or wear",
             ],
             Facts:
             [
-                "Un milimetru pătrat de dentină conține între aproximativ 20.000 și 45.000 de tubuli.",
-                "Dentina este mai moale decât smalțul, de aceea o carie se extinde rapid după ce trece de smalț.",
-                "Fildeșul colților de elefant este, de fapt, dentină.",
+                "A square millimeter of dentin contains roughly 20,000 to 45,000 tubules.",
+                "Dentin is softer than enamel, which is why decay spreads quickly once it gets past the enamel.",
+                "The ivory of elephant tusks is actually dentin.",
             ]),
 
-        new(LayerKey.Pulp, "Pulpă dentară", "Pulpa dentis", LayerCategory.Soft, "#ef6f7f", 7,
-            ShortDescription: "Țesutul moale și viu din centrul dintelui, cu vase și nervi.",
+        new(LayerKey.Pulp, "Dental pulp", "Pulpa dentis", LayerCategory.Soft, "#ef6f7f", 7,
+            ShortDescription: "The soft, living tissue at the center of the tooth, with vessels and nerves.",
             Description:
-                "Pulpa ocupă camera pulpară din coroană și canalele din rădăcini și comunică cu restul organismului prin foramenul apical. " +
-                "Este un țesut conjunctiv lax care conține odontoblaste la periferie, fibroblaste, celule de apărare, vase de sânge și nervi. " +
-                "Ea formează dentina, hrănește dintele și îl face sensibil. " +
-                "Inflamația ei (pulpita) produce durerile de dinți intense; când nu se mai poate vindeca, se recurge la tratamentul de canal.",
-            Composition: "Țesut conjunctiv lax: odontoblaste, fibroblaste, celule stem, celule imunitare, fibre de colagen, vase de sânge și fibre nervoase; ~75% apă.",
-            Thickness: "Camera pulpară are câțiva milimetri; canalele se îngustează spre apex până la aproximativ 0,3 mm.",
+                "The pulp fills the pulp chamber in the crown and the canals in the roots, and connects with the rest of the body through the apical foramen. " +
+                "It is a loose connective tissue with odontoblasts at its edge, fibroblasts, defense cells, blood vessels and nerves. " +
+                "It forms dentin, nourishes the tooth and makes it sensitive. " +
+                "Its inflammation (pulpitis) causes intense toothache; when it can no longer heal, root canal treatment is needed.",
+            Composition: "Loose connective tissue: odontoblasts, fibroblasts, stem cells, immune cells, collagen fibers, blood vessels and nerve fibers; about 75% water.",
+            Thickness: "The pulp chamber measures a few millimeters; the canals narrow toward the apex to about 0.3 mm.",
             Functions:
             [
-                "Formativă — produce dentină toată viața",
-                "Nutritivă — hrănește dentina prin vasele sale",
-                "Senzitivă — transmite durerea",
-                "Defensivă — reacționează la carii prin inflamație și dentină reparatorie",
+                "Formative: produces dentin throughout life",
+                "Nutritive: nourishes the dentin through its vessels",
+                "Sensory: transmits pain",
+                "Defensive: responds to decay with inflammation and reparative dentin",
             ],
             Facts:
             [
-                "Pulpa dinților de lapte conține celule stem care pot fi recoltate după ce dintele cade.",
-                "Coarnele pulpare se află sub cuspizi; la dinții tineri sunt înalte, de aceea o carie ajunge mai repede la pulpă.",
-                "Pulpa este închisă între pereți rigizi de dentină, așa că inflamația crește presiunea și produce o durere pulsatilă intensă.",
+                "The pulp of baby teeth contains stem cells that can be collected after the tooth falls out.",
+                "The pulp horns sit under the cusps; in young teeth they are tall, which is why decay reaches the pulp sooner.",
+                "The pulp is enclosed by rigid dentin walls, so inflammation raises the pressure and causes intense, throbbing pain.",
             ]),
 
-        new(LayerKey.Vessels, "Vase de sânge", "Vasa sanguinea pulpae", LayerCategory.Soft, "#e5484d", 8,
-            ShortDescription: "Arteriole și venule care hrănesc pulpa, intrând prin apex.",
+        new(LayerKey.Vessels, "Blood vessels", "Vasa sanguinea pulpae", LayerCategory.Soft, "#e5484d", 8,
+            ShortDescription: "Arterioles and venules that nourish the pulp, entering through the apex.",
             Description:
-                "Vasele pulpei provin din ramurile arterei maxilare: arterele alveolare superioare pentru dinții de sus și artera alveolară inferioară pentru cei de jos. " +
-                "Arteriolele intră prin foramenul apical, urcă prin canalul radicular și formează în camera pulpară o rețea capilară densă, mai ales sub stratul de odontoblaste. " +
-                "Sângele se întoarce prin venule cu pereți subțiri, care ies tot prin apex. " +
-                "Raportată la volumul ei, pulpa are una dintre cele mai bogate circulații din organism.",
-            Composition: "Arteriole, capilare (inclusiv fenestrate), venule și vase limfatice, cu pereți subțiri, adaptați spațiului închis al pulpei.",
-            Thickness: "Arteriole de aproximativ 50–100 µm la intrarea în canal; capilare de 4–8 µm.",
+                "The vessels of the pulp come from branches of the maxillary artery: the superior alveolar arteries for the upper teeth and the inferior alveolar artery for the lower ones. " +
+                "Arterioles enter through the apical foramen, run up the root canal and form a dense capillary network in the pulp chamber, especially beneath the odontoblast layer. " +
+                "Blood returns through thin-walled venules that also leave through the apex. " +
+                "Relative to its volume, the pulp has one of the richest blood supplies in the body.",
+            Composition: "Arterioles, capillaries (including fenestrated ones), venules and lymphatic vessels with thin walls suited to the enclosed space of the pulp.",
+            Thickness: "Arterioles of about 50–100 µm where they enter the canal; capillaries of 4–8 µm.",
             Functions:
             [
-                "Aduc oxigen și nutrienți odontoblastelor și celorlalte celule",
-                "Îndepărtează produșii de metabolism",
-                "Transportă celulele de apărare în inflamație",
-                "Mențin presiunea lichidului din pulpă",
+                "Bring oxygen and nutrients to the odontoblasts and other cells",
+                "Remove metabolic waste",
+                "Carry defense cells during inflammation",
+                "Maintain the fluid pressure of the pulp",
             ],
             Facts:
             [
-                "Testele moderne de vitalitate (pulsoximetria, laser-Doppler) verifică fluxul de sânge, nu nervii.",
-                "Un traumatism poate rupe vasele de la apex, iar dintele se poate închide la culoare în lunile următoare.",
-                "Dinții tineri, cu foramenul apical larg, au o circulație mai bogată și se vindecă mai bine după traumatisme.",
+                "Modern vitality tests (pulse oximetry, laser Doppler) check blood flow, not the nerves.",
+                "Trauma can tear the vessels at the apex, and the tooth may darken over the following months.",
+                "Young teeth, with a wide apical foramen, have a richer blood supply and heal better after trauma.",
             ]),
 
-        new(LayerKey.Nerves, "Nervi", "Nervi dentales", LayerCategory.Soft, "#ffd54a", 9,
-            ShortDescription: "Fibre nervoase din nervul trigemen, care fac dintele sensibil.",
+        new(LayerKey.Nerves, "Nerves", "Nervi dentales", LayerCategory.Soft, "#ffd54a", 9,
+            ShortDescription: "Nerve fibers from the trigeminal nerve that make the tooth sensitive.",
             Description:
-                "Dinții sunt inervați de ramuri ale nervului trigemen (perechea a V-a de nervi cranieni): nervii alveolari superiori, din nervul maxilar (V2), " +
-                "pentru dinții de sus și nervul alveolar inferior, din nervul mandibular (V3), pentru cei de jos. " +
-                "Fibrele intră prin foramenul apical împreună cu vasele, urcă prin canal și se ramifică în camera pulpară, formând sub odontoblaste plexul lui Raschkow. " +
-                "Fibrele A-delta transmit durerea ascuțită, bine localizată, iar fibrele C durerea surdă și difuză, specifică pulpitei.",
-            Composition: "Fibre mielinizate A-delta (și puține A-beta), fibre nemielinizate C și fibre simpatice care controlează vasele.",
-            Thickness: "Fibre A-delta de 1–5 µm și fibre C sub 1,5 µm, grupate în mănunchiuri care intră prin apex.",
+                "The teeth are supplied by branches of the trigeminal nerve (cranial nerve V): the superior alveolar nerves, from the maxillary nerve (V2), " +
+                "for the upper teeth and the inferior alveolar nerve, from the mandibular nerve (V3), for the lower ones. " +
+                "The fibers enter through the apical foramen together with the vessels, run up the canal and branch in the pulp chamber, forming the plexus of Raschkow beneath the odontoblasts. " +
+                "A-delta fibers carry sharp, well-localized pain, while C fibers carry the dull, diffuse pain typical of pulpitis.",
+            Composition: "Myelinated A-delta fibers (and a few A-beta fibers), unmyelinated C fibers and sympathetic fibers that control the vessels.",
+            Thickness: "A-delta fibers of 1–5 µm and C fibers under 1.5 µm, grouped into bundles that enter through the apex.",
             Functions:
             [
-                "Semnalează durerea — un sistem de alarmă la carii, fisuri sau traumatisme",
-                "Reglează fluxul de sânge din pulpă (fibrele simpatice)",
-                "Participă la reacția inflamatorie de apărare",
+                "Signal pain: an alarm system for decay, cracks or trauma",
+                "Regulate blood flow in the pulp (sympathetic fibers)",
+                "Take part in the defensive inflammatory response",
             ],
             Facts:
             [
-                "Orice stimul ajuns la pulpă — cald, rece sau presiune — este perceput ca durere.",
-                "Anestezia dinților de jos blochează de obicei nervul alveolar inferior, de aceea amorțesc și jumătate din buză și bărbia.",
-                "Durerea unui dinte de sus poate fi simțită la un dinte de jos (durere referită), pentru că ambele ramuri provin din același nerv trigemen.",
-                "Plexul lui Raschkow se dezvoltă complet abia după ce rădăcina dintelui s-a format.",
+                "Any stimulus that reaches the pulp, whether heat, cold or pressure, is felt as pain.",
+                "Numbing the lower teeth usually blocks the inferior alveolar nerve, which is why half of the lip and chin go numb as well.",
+                "Pain from an upper tooth can be felt in a lower tooth (referred pain), because both branches come from the same trigeminal nerve.",
+                "The plexus of Raschkow only develops fully after the root of the tooth has formed.",
             ]),
     ];
 

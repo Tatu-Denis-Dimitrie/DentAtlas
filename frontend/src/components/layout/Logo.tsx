@@ -41,7 +41,7 @@ export interface LogoProps {
 /** Tooth mark + "DentAtlas" wordmark, linking to the top of the page. */
 export default function Logo({ className, onClick }: LogoProps) {
   return (
-    <a href="#acasa" className={cx('logo', className)} aria-label="DentAtlas — mergi la începutul paginii" onClick={onClick}>
+    <a href="#home" className={cx('logo', className)} aria-label="DentAtlas, back to the top of the page" onClick={onClick}>
       <span className="logo__badge">
         <LogoMark />
       </span>

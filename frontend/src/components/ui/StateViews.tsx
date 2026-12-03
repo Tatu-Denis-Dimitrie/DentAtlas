@@ -14,12 +14,12 @@ export interface ErrorStateProps {
   className?: string;
 }
 
-/** Error message in Romanian with a "Reîncearcă" button (docs/SPEC.md §5.3). */
+/** Error message with a "Try again" button (docs/SPEC.md §5.3). */
 export function ErrorState({
-  title = 'Nu am putut încărca datele',
+  title = 'Could not load the data',
   message,
   onRetry,
-  retryLabel = 'Reîncearcă',
+  retryLabel = 'Try again',
   compact = false,
   className,
 }: ErrorStateProps) {
@@ -47,7 +47,7 @@ export interface LoadingStateProps {
 }
 
 /** Centered spinner + label, announced politely to screen readers. */
-export function LoadingState({ label = 'Se încarcă…', className, children }: LoadingStateProps) {
+export function LoadingState({ label = 'Loading…', className, children }: LoadingStateProps) {
   return (
     <div role="status" aria-live="polite" className={cx('ui-state', 'ui-state--loading', className)}>
       {children}
@@ -64,7 +64,7 @@ export function LoadingState({ label = 'Se încarcă…', className, children }:
 export function WidgetBoundary({
   children,
   resetKeys,
-  title = 'Vizualizarea nu a putut fi afișată',
+  title = 'The visualization could not be displayed',
   className,
 }: {
   children: ReactNode;
@@ -82,8 +82,8 @@ export function WidgetBoundary({
           title={title}
           message={
             isChunkLoadError(error)
-              ? 'Resursele vizualizării nu s-au descărcat. Verifică conexiunea și reîncarcă pagina.'
-              : 'Browserul tău poate să nu suporte WebGL sau a apărut o eroare neașteptată.'
+              ? 'The visualization files could not be downloaded. Check your connection and reload the page.'
+              : 'Your browser may not support WebGL, or an unexpected error occurred.'
           }
           onRetry={isChunkLoadError(error) ? () => window.location.reload() : reset}
         />

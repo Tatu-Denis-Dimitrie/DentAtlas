@@ -32,8 +32,8 @@ public static class ToothCatalog
     private static Tooth Expand(ToothTemplate t, Side side)
     {
         var quadrant = ToothNumbering.QuadrantOf(t.Dentition, t.Jaw, side);
-        var jawWord = t.Jaw == Jaw.Upper ? "superior" : "inferior";
-        var sideWord = side == Side.Right ? "drept" : "stâng";
+        var jawWord = t.Jaw == Jaw.Upper ? "Upper" : "Lower";
+        var sideWord = side == Side.Right ? "right" : "left";
 
         return new Tooth(
             Fdi: ToothNumbering.Fdi(quadrant, t.Position),
@@ -46,7 +46,7 @@ public static class ToothCatalog
             Position: t.Position,
             Type: t.Type,
             Kind: t.Kind,
-            Name: $"{t.ShortName} {jawWord} {sideWord}",
+            Name: $"{jawWord} {sideWord} {char.ToLowerInvariant(t.ShortName[0])}{t.ShortName[1..]}",
             ShortName: t.ShortName,
             PopularName: t.PopularName,
             Description: t.Description,
@@ -82,30 +82,30 @@ public static class ToothCatalog
         var text = (t.Jaw, t.Type) switch
         {
             (Jaw.Upper, ToothType.Incisor or ToothType.Canine) =>
-                "Inervat de nervul alveolar superior anterior, ramură a nervului infraorbitar, din nervul maxilar (V2). " +
-                "Fibrele intră prin foramenul apical și se ramifică în camera pulpară, formând plexul lui Raschkow sub odontoblaste.",
+                "Supplied by the anterior superior alveolar nerve, a branch of the infraorbital nerve from the maxillary nerve (V2). " +
+                "The fibers enter through the apical foramen and branch in the pulp chamber, forming the plexus of Raschkow beneath the odontoblasts.",
             (Jaw.Upper, ToothType.Premolar) =>
-                "Inervat de nervul alveolar superior mijlociu, prezent doar la o parte dintre oameni; în lipsa lui, " +
-                "preiau rolul ramurile nervilor alveolari superiori anterior și posterior, toate din nervul maxilar (V2).",
+                "Supplied by the middle superior alveolar nerve, which only some people have; when it is absent, " +
+                "branches of the anterior and posterior superior alveolar nerves take over, all from the maxillary nerve (V2).",
             (Jaw.Upper, _) when t.Kind == ToothKind.FirstMolar && t.Dentition == Dentition.Permanent =>
-                "Inervat de nervul alveolar superior posterior, desprins direct din nervul maxilar (V2). " +
-                "Rădăcina mezio-vestibulară poate primi și fibre din nervul alveolar superior mijlociu — motiv pentru care uneori e nevoie de o anestezie suplimentară.",
+                "Supplied by the posterior superior alveolar nerve, which leaves the maxillary nerve (V2) directly. " +
+                "The mesiobuccal root may also receive fibers from the middle superior alveolar nerve, which is why an extra injection is sometimes needed.",
             (Jaw.Upper, _) =>
-                "Inervat de nervul alveolar superior posterior, desprins direct din nervul maxilar (V2), " +
-                "care pătrunde în osul maxilar prin orificiile de pe tuberozitate.",
+                "Supplied by the posterior superior alveolar nerve, which leaves the maxillary nerve (V2) directly " +
+                "and enters the maxilla through small foramina on the tuberosity.",
             (Jaw.Lower, ToothType.Incisor or ToothType.Canine) =>
-                "Inervat de ramura incisivă a nervului alveolar inferior (din nervul mandibular, V3), care continuă " +
-                "canalul mandibular după ce nervul mentonier iese prin gaura mentonieră. Fibrele de la linia mediană se pot încrucișa cu cele din partea opusă.",
+                "Supplied by the incisive branch of the inferior alveolar nerve (from the mandibular nerve, V3), which continues " +
+                "the mandibular canal after the mental nerve leaves through the mental foramen. Fibers near the midline may cross over from the opposite side.",
             (Jaw.Lower, ToothType.Premolar) =>
-                "Inervat de nervul alveolar inferior (din nervul mandibular, V3). Gaura mentonieră, prin care iese nervul mentonier " +
-                "spre buză și bărbie, se află de obicei sub apexurile premolarilor.",
+                "Supplied by the inferior alveolar nerve (from the mandibular nerve, V3). The mental foramen, through which the mental nerve exits " +
+                "toward the lip and chin, usually lies below the premolar apices.",
             _ =>
-                "Inervat de nervul alveolar inferior (din nervul mandibular, V3), care străbate canalul mandibular pe sub apexuri " +
-                "și se blochează la anestezia „la spina Spix”.",
+                "Supplied by the inferior alveolar nerve (from the mandibular nerve, V3), which runs through the mandibular canal beneath the apices " +
+                "and is the nerve targeted by the inferior alveolar nerve block.",
         };
 
         return t.Dentition == Dentition.Primary
-            ? text + " La dinții temporari inervația pulpei este mai puțin densă și scade pe măsură ce rădăcina se resoarbe."
+            ? text + " In primary teeth the pulp innervation is less dense and fades as the root resorbs."
             : text;
     }
 
@@ -113,17 +113,17 @@ public static class ToothCatalog
     private static string VesselsNote(ToothTemplate t) => (t.Jaw, t.Type) switch
     {
         (Jaw.Upper, ToothType.Incisor or ToothType.Canine) =>
-            "Irigat de arterele alveolare superioare anterioare, din artera infraorbitară (ramură a arterei maxilare). " +
-            "Arteriola și venula intră împreună prin foramenul apical; sângele venos se drenează spre plexul venos pterigoidian.",
+            "Supplied by the anterior superior alveolar arteries, from the infraorbital artery (a branch of the maxillary artery). " +
+            "The arteriole and venule enter together through the apical foramen; venous blood drains into the pterygoid venous plexus.",
         (Jaw.Upper, ToothType.Premolar) =>
-            "Irigat de artera alveolară superioară mijlocie, când există, și de ramuri ale arterelor alveolare superioare anterioare și posterioare, " +
-            "toate din artera maxilară.",
+            "Supplied by the middle superior alveolar artery when present, and by branches of the anterior and posterior superior alveolar arteries, " +
+            "all from the maxillary artery.",
         (Jaw.Upper, _) =>
-            "Irigat de artera alveolară superioară posterioară, ramură a arterei maxilare; venele însoțesc arterele și se varsă în plexul pterigoidian.",
+            "Supplied by the posterior superior alveolar artery, a branch of the maxillary artery; the veins follow the arteries and drain into the pterygoid plexus.",
         (Jaw.Lower, ToothType.Incisor or ToothType.Canine) =>
-            "Irigat de ramura incisivă a arterei alveolare inferioare, ramură a arterei maxilare, care merge împreună cu nervul prin os.",
+            "Supplied by the incisive branch of the inferior alveolar artery, a branch of the maxillary artery that runs with the nerve through the bone.",
         _ =>
-            "Irigat de artera alveolară inferioară, ramură a arterei maxilare, care însoțește nervul alveolar inferior prin canalul mandibular; " +
-            "vena alveolară inferioară drenează sângele spre plexul pterigoidian.",
+            "Supplied by the inferior alveolar artery, a branch of the maxillary artery that accompanies the inferior alveolar nerve through the mandibular canal; " +
+            "the inferior alveolar vein drains blood into the pterygoid plexus.",
     };
 }

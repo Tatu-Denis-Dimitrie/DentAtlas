@@ -19,10 +19,10 @@ async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
     res = await fetch(`/api${path}`, { signal, headers: { Accept: 'application/json' } });
   } catch (e) {
     if ((e as Error).name === 'AbortError') throw e;
-    throw new ApiError(0, 'Serverul nu poate fi contactat. Verifică dacă backend-ul rulează.');
+    throw new ApiError(0, 'The server cannot be reached. Check that the backend is running.');
   }
   if (!res.ok) {
-    throw new ApiError(res.status, `Cererea către /api${path} a eșuat (HTTP ${res.status}).`);
+    throw new ApiError(res.status, `The request to /api${path} failed (HTTP ${res.status}).`);
   }
   return (await res.json()) as T;
 }

@@ -4,20 +4,20 @@
 import type { Jaw, NumberingSystem, Side, Tooth, ToothType } from '../types';
 
 export const TYPE_LABELS: Record<ToothType, { singular: string; plural: string }> = {
-  incisor: { singular: 'Incisiv', plural: 'Incisivi' },
-  canine: { singular: 'Canin', plural: 'Canini' },
-  premolar: { singular: 'Premolar', plural: 'Premolari' },
-  molar: { singular: 'Molar', plural: 'Molari' },
+  incisor: { singular: 'Incisor', plural: 'Incisors' },
+  canine: { singular: 'Canine', plural: 'Canines' },
+  premolar: { singular: 'Premolar', plural: 'Premolars' },
+  molar: { singular: 'Molar', plural: 'Molars' },
 };
 
 export const TYPE_ORDER: readonly ToothType[] = ['incisor', 'canine', 'premolar', 'molar'];
 
 export const JAW_LABELS: Record<Jaw, { short: string; long: string }> = {
-  upper: { short: 'Superior', long: 'Maxilar (arcada superioară)' },
-  lower: { short: 'Inferior', long: 'Mandibulă (arcada inferioară)' },
+  upper: { short: 'Upper', long: 'Maxilla (upper arch)' },
+  lower: { short: 'Lower', long: 'Mandible (lower arch)' },
 };
 
-export const SIDE_LABELS: Record<Side, string> = { right: 'dreapta', left: 'stânga' };
+export const SIDE_LABELS: Record<Side, string> = { right: 'right', left: 'left' };
 
 export const NUMBERING_LABELS: Record<NumberingSystem, { name: string; short: string }> = {
   fdi: { name: 'FDI (ISO 3950)', short: 'FDI' },
@@ -72,12 +72,12 @@ export function adjacentTooth(teeth: readonly Tooth[], fdi: number, dir: 1 | -1)
   return order[(i + dir + order.length) % order.length];
 }
 
-/** e.g. "Maxilar · dreapta" */
+/** e.g. "Upper jaw · right" */
 export function locationLabel(tooth: Tooth): string {
-  return `${tooth.jaw === 'upper' ? 'Maxilar' : 'Mandibulă'} · ${SIDE_LABELS[tooth.side]}`;
+  return `${tooth.jaw === 'upper' ? 'Upper jaw' : 'Lower jaw'} · ${SIDE_LABELS[tooth.side]}`;
 }
 
-/** Formats a number of millimetres in Romanian style: 10.5 → "10,5 mm". */
+/** Formats a number of millimetres: 10.5 → "10.5 mm". */
 export function mm(value: number): string {
-  return `${value.toLocaleString('ro-RO', { maximumFractionDigits: 1 })} mm`;
+  return `${value.toLocaleString('en-US', { maximumFractionDigits: 1 })} mm`;
 }

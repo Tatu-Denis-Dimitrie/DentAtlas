@@ -1,5 +1,5 @@
 /**
- * AnatomySection (#anatomie) — "Straturile unui dinte": scrollytelling through the 9 anatomical layers.
+ * AnatomySection (#anatomy): scrollytelling through the 9 anatomical layers.
  * A sticky 2D cross-section of tooth 46 highlights the layer whose card crosses the middle of the viewport.
  * docs/SPEC.md §5.5 item 4.
  */
@@ -36,9 +36,9 @@ const LINE_DESKTOP = 0.5;
 const LINE_COMPACT = 0.6;
 
 const CATEGORY_LABELS: Record<LayerCategory, string> = {
-  hard: 'Țesut dur',
-  soft: 'Țesut moale',
-  support: 'Țesut de susținere',
+  hard: 'Hard tissue',
+  soft: 'Soft tissue',
+  support: 'Supporting tissue',
 };
 
 const pad2 = (n: number) => String(n).padStart(2, '0');
@@ -141,14 +141,14 @@ export default function AnatomySection() {
         <aside
           ref={panelRef}
           className="anat__panel glass"
-          aria-label="Ilustrație: secțiune prin primul molar inferior"
+          aria-label="Illustration: section through the lower first molar"
           style={{ '--anat-active': activeLayer ? layerColor(activeLayer) : LAYER_COLORS.gingiva } as CSSVars}
         >
           <div className="anat__panel-head">
             <div className="anat__panel-titles">
-              <p className="anat__kicker">Secțiune prin dinte</p>
+              <p className="anat__kicker">Tooth section</p>
               <p className="anat__tooth">
-                {tooth?.name ?? 'Primul molar inferior drept'}
+                {tooth?.name ?? 'Lower right first molar'}
                 <span className="badge">
                   FDI <strong>{FEATURED_FDI}</strong>
                 </span>
@@ -158,7 +158,7 @@ export default function AnatomySection() {
               type="button"
               className="btn btn-sm anat__open"
               onClick={() => store.selectTooth(FEATURED_FDI)}
-              aria-label={`Deschide dintele ${FEATURED_FDI} în vizualizatorul 3D`}
+              aria-label={`Open tooth ${FEATURED_FDI} in the 3D viewer`}
             >
               <Box size={15} aria-hidden="true" />
               3D
@@ -183,9 +183,9 @@ export default function AnatomySection() {
                 <span className="anat__now-swatch" aria-hidden="true" />
                 <div className="anat__now-text">
                   <p className="anat__now-count">
-                    Stratul <strong>{pad2(activeIndex + 1)}</strong>
+                    Layer <strong>{pad2(activeIndex + 1)}</strong>
                     <span aria-hidden="true"> / {pad2(layers.length)}</span>
-                    <span className="visually-hidden"> din {layers.length}:</span>
+                    <span className="visually-hidden"> of {layers.length}:</span>
                   </p>
                   <p className="anat__now-name">{activeLayer.name}</p>
                   <p className="anat__now-meta">
@@ -198,7 +198,7 @@ export default function AnatomySection() {
           </div>
         </aside>
 
-        <ol className="anat__cards" aria-label="Straturile dintelui, din exterior spre interior">
+        <ol className="anat__cards" aria-label="Tooth layers, from the outside in">
           {layers.map((layer, i) => (
             <LayerCard
               key={layer.key}
@@ -218,14 +218,14 @@ export default function AnatomySection() {
                 <Box size={22} />
               </span>
               <div className="anat__outro-text">
-                <h3>Explorează straturile în 3D</h3>
+                <h3>Explore the layers in 3D</h3>
                 <p>
-                  Deschide primul molar inferior în vizualizatorul 3D: secționează-l, pornește modul raze X și ascunde
-                  pe rând fiecare strat, până la nervi.
+                  Open the lower first molar in the 3D viewer: cut it open, turn on X-ray mode and hide the layers one
+                  by one, all the way to the nerves.
                 </p>
               </div>
               <button type="button" className="btn btn-primary" onClick={() => store.selectTooth(FEATURED_FDI)}>
-                Deschide dintele {FEATURED_FDI}
+                Open tooth {FEATURED_FDI}
                 <ArrowUpRight size={16} aria-hidden="true" />
               </button>
             </Reveal>
@@ -234,24 +234,24 @@ export default function AnatomySection() {
       </div>
     );
   } else if (layersRes.error) {
-    body = <ErrorState what="straturile dintelui" error={layersRes.error} onRetry={layersRes.reload} retrying={layersRes.loading} />;
+    body = <ErrorState what="the tooth layers" error={layersRes.error} onRetry={layersRes.reload} retrying={layersRes.loading} />;
   } else {
     body = <AnatomySkeleton />;
   }
 
   return (
-    <section id="anatomie" className="section anat" aria-labelledby="anatomie-title">
+    <section id="anatomy" className="section anat" aria-labelledby="anatomy-title">
       <div className="sx-ambient anat__ambient" aria-hidden="true" />
       <div className="container sx-rel">
         <SectionHead
-          id="anatomie"
-          eyebrow="Anatomie"
+          id="anatomy"
+          eyebrow="Anatomy"
           title={
             <>
-              Straturile <span className="gradient-text">unui dinte</span>
+              The layers <span className="gradient-text">of a tooth</span>
             </>
           }
-          lead="Sub smalțul lucios se ascunde un organ viu, construit în straturi. Derulează pentru a parcurge cele nouă țesuturi ale primului molar inferior — de la gingia care îl îmbracă până la nervii din adâncul pulpei."
+          lead="Beneath the glossy enamel hides a living organ built in layers. Scroll through the nine tissues of the lower first molar, from the gum that wraps it to the nerves deep inside the pulp."
         />
         {body}
       </div>
@@ -314,10 +314,10 @@ function FigureError({ compact, onRetry }: { compact: boolean; onRetry: () => vo
   return (
     <div className={cx('anat__figure-error', compact && 'is-compact')} role="alert">
       <ImageOff size={compact ? 18 : 26} aria-hidden="true" />
-      {compact ? null : <p>Ilustrația nu a putut fi încărcată.</p>}
-      <button type="button" className="btn btn-sm" onClick={onRetry} aria-label="Reîncearcă încărcarea ilustrației">
+      {compact ? null : <p>The illustration could not be loaded.</p>}
+      <button type="button" className="btn btn-sm" onClick={onRetry} aria-label="Try loading the illustration again">
         <RefreshCw size={14} aria-hidden="true" />
-        {compact ? null : 'Reîncearcă'}
+        {compact ? null : 'Try again'}
       </button>
     </div>
   );
@@ -408,7 +408,7 @@ function LayerRail({ layers, active, onPick }: LayerRailProps) {
   const activeIndex = Math.max(0, layers.findIndex((l) => l.key === active));
   const progress = layers.length > 1 ? activeIndex / (layers.length - 1) : 0;
   return (
-    <nav className="anat__rail" aria-label="Navigare prin straturi">
+    <nav className="anat__rail" aria-label="Layer navigation">
       <span className="anat__rail-track" aria-hidden="true">
         <span className="anat__rail-fill" style={{ '--p': progress } as CSSVars} />
       </span>
@@ -420,7 +420,7 @@ function LayerRail({ layers, active, onPick }: LayerRailProps) {
               className={cx('anat__dot', i < activeIndex && 'is-past', layer.key === active && 'is-active')}
               style={{ '--c': layerColor(layer) } as CSSVars}
               aria-current={layer.key === active ? 'step' : undefined}
-              aria-label={`Stratul ${i + 1}: ${layer.name}`}
+              aria-label={`Layer ${i + 1}: ${layer.name}`}
               title={layer.name}
               onClick={() => onPick(layer.key)}
             >
@@ -444,11 +444,11 @@ interface LayerCardProps {
 }
 
 function LayerCard({ layer, index, total, active, cardRef }: LayerCardProps) {
-  const titleId = `strat-${layer.key}-titlu`;
+  const titleId = `layer-${layer.key}-title`;
   return (
     <li
       ref={cardRef}
-      id={`strat-${layer.key}`}
+      id={`layer-${layer.key}`}
       data-layer={layer.key}
       tabIndex={-1}
       className={cx('anat__card', active && 'is-active')}
@@ -459,7 +459,7 @@ function LayerCard({ layer, index, total, active, cardRef }: LayerCardProps) {
         <div className="anat__card-titles">
           <h3 id={titleId} className="anat__card-name">
             <span className="visually-hidden">
-              Stratul {index + 1} din {total}:{' '}
+              Layer {index + 1} of {total}:{' '}
             </span>
             {layer.name}
           </h3>
@@ -481,14 +481,14 @@ function LayerCard({ layer, index, total, active, cardRef }: LayerCardProps) {
         <div className="anat__meta-item">
           <dt>
             <FlaskConical size={14} aria-hidden="true" />
-            Compoziție
+            Composition
           </dt>
           <dd>{layer.composition}</dd>
         </div>
         <div className="anat__meta-item">
           <dt>
             <Ruler size={14} aria-hidden="true" />
-            Grosime
+            Thickness
           </dt>
           <dd>{layer.thickness}</dd>
         </div>
@@ -496,7 +496,7 @@ function LayerCard({ layer, index, total, active, cardRef }: LayerCardProps) {
 
       {layer.functions.length > 0 ? (
         <div className="anat__block">
-          <h4 className="anat__block-title">Funcții</h4>
+          <h4 className="anat__block-title">Functions</h4>
           <ul className="anat__fn">
             {layer.functions.map((fn) => (
               <li key={fn}>
@@ -511,10 +511,10 @@ function LayerCard({ layer, index, total, active, cardRef }: LayerCardProps) {
       ) : null}
 
       {layer.facts.length > 0 ? (
-        <aside className="anat__facts" aria-label={`Curiozități: ${layer.name}`}>
+        <aside className="anat__facts" aria-label={`Facts: ${layer.name}`}>
           <p className="anat__facts-title">
             <Lightbulb size={15} aria-hidden="true" />
-            Știai că?
+            Did you know?
           </p>
           <ul>
             {layer.facts.map((fact) => (
@@ -529,7 +529,7 @@ function LayerCard({ layer, index, total, active, cardRef }: LayerCardProps) {
 
 function AnatomySkeleton() {
   return (
-    <div className="anat__layout" aria-busy="true" aria-label="Se încarcă straturile dintelui">
+    <div className="anat__layout" aria-busy="true" aria-label="Loading the tooth layers">
       <div className="anat__panel anat__panel--skeleton glass" aria-hidden="true">
         <div className="skeleton anat__sk-line" style={{ width: '55%' }} />
         <div className="skeleton anat__sk-figure" />

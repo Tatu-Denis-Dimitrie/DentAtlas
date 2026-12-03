@@ -23,7 +23,7 @@ internal sealed record ToothTemplate
     public required Jaw Jaw { get; init; }
     public required int Position { get; init; }
     public required ToothKind Kind { get; init; }
-    /// <summary>e.g. "Primul molar", "Incisiv central temporar".</summary>
+    /// <summary>e.g. "First molar", "Primary central incisor".</summary>
     public required string ShortName { get; init; }
     public string? PopularName { get; init; }
     public required string Description { get; init; }
@@ -62,7 +62,7 @@ internal static class T
 
     public static LayerText Note(string? thickness, string note) => new(thickness, note);
 
-    public static readonly string[] SingleRoot = ["unică"];
-    public static readonly string[] UpperMolarRoots = ["mezio-vestibulară", "disto-vestibulară", "palatinală"];
-    public static readonly string[] LowerMolarRoots = ["mezială", "distală"];
+    public static readonly string[] SingleRoot = ["single"];
+    public static readonly string[] UpperMolarRoots = ["mesiobuccal", "distobuccal", "palatal"];
+    public static readonly string[] LowerMolarRoots = ["mesial", "distal"];
 }

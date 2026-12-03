@@ -204,7 +204,7 @@ export function computeSection(input: ToothShapeInput, opts: SectionOptions): Se
     depth,
     mmPerPx,
     plane,
-    axisLabels: bl ? { left: 'Vestibular', right: upper ? 'Palatinal' : 'Lingual' } : { left: 'Mezial', right: 'Distal' },
+    axisLabels: bl ? { left: 'Buccal', right: upper ? 'Palatal' : 'Lingual' } : { left: 'Mesial', right: 'Distal' },
     anchors,
   };
 }

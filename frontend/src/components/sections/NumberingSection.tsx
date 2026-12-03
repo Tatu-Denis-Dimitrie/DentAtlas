@@ -1,5 +1,5 @@
 /**
- * NumberingSection (#numerotare) — "Sisteme de numerotare": FDI / Universal / Palmer explained, a system switch bound
+ * NumberingSection (#numbering): FDI / Universal / Palmer explained, a system switch bound
  * to store.numbering, the large interactive Odontogram (click ⇒ detail drawer) and a "decoder" that translates the
  * hovered / last clicked tooth into all three systems. docs/SPEC.md §5.5 item 6.
  */
@@ -21,22 +21,22 @@ type CSSVars = CSSProperties & Record<`--${string}`, string | number>;
 const SYSTEMS: readonly NumberingSystem[] = ['fdi', 'universal', 'palmer'];
 
 const SYSTEM_TAGS: Record<NumberingSystem, string> = {
-  fdi: 'Standard internațional · folosit în România',
-  universal: 'Standardul din SUA',
-  palmer: 'Notație clasică · ortodonție',
+  fdi: 'International standard · used in most countries',
+  universal: 'The US standard',
+  palmer: 'Classic notation · orthodontics',
 };
 
 const DENTITIONS: readonly { key: Dentition; label: string; count: number }[] = [
-  { key: 'permanent', label: 'Permanentă', count: 32 },
-  { key: 'primary', label: 'Temporară', count: 20 },
+  { key: 'permanent', label: 'Permanent', count: 32 },
+  { key: 'primary', label: 'Primary', count: 20 },
 ];
 
 /** Quadrant (1–4) → position seen from the patient, used in captions. */
 const QUADRANT_PLACE: Record<number, string> = {
-  1: 'dreapta-sus',
-  2: 'stânga-sus',
-  3: 'stânga-jos',
-  4: 'dreapta-jos',
+  1: 'upper right',
+  2: 'upper left',
+  3: 'lower left',
+  4: 'lower right',
 };
 
 /** Default decoded tooth: the upper right first molar (the example used by every system card). */
@@ -87,18 +87,18 @@ export default function NumberingSection() {
   };
 
   return (
-    <section id="numerotare" className="section num" aria-labelledby="numerotare-title">
+    <section id="numbering" className="section num" aria-labelledby="numbering-title">
       <div className="sx-ambient num__ambient" aria-hidden="true" />
       <div className="container sx-rel">
         <SectionHead
-          id="numerotare"
-          eyebrow="Numerotare"
+          id="numbering"
+          eyebrow="Numbering"
           title={
             <>
-              Sisteme de <span className="gradient-text">numerotare</span>
+              Numbering <span className="gradient-text">systems</span>
             </>
           }
-          lead="Medicii nu spun „măseaua din dreapta sus”, ci „16”. Există trei sisteme principale de notare a dinților — alege-l pe cel preferat și explorează odontograma ca să vezi cum se traduce fiecare dinte dintr-un sistem în altul."
+          lead="Dentists don’t say “the upper right molar”, they say “16”. There are three main tooth numbering systems: pick your favorite and explore the odontogram to see how each tooth translates from one system to another."
         />
 
         {/* ---- The three systems ---- */}
@@ -112,14 +112,14 @@ export default function NumberingSection() {
           </ul>
         ) : overview.error ? (
           <ErrorState
-            what="sistemele de numerotare"
+            what="the numbering systems"
             error={overview.error}
             onRetry={overview.reload}
             retrying={overview.loading}
             className="num__systems-error"
           />
         ) : (
-          <ul className="num__systems" aria-busy="true" aria-label="Se încarcă sistemele de numerotare">
+          <ul className="num__systems" aria-busy="true" aria-label="Loading the numbering systems">
             {SYSTEMS.map((k) => (
               <li key={k} className="num__sys-item">
                 <div className="num__sys num__sys--skeleton" aria-hidden="true">
@@ -138,7 +138,7 @@ export default function NumberingSection() {
           <div className="num__toolbar">
             <div className="num__control">
               <span className="num__control-label" id="num-system-label">
-                Sistem
+                System
               </span>
               <div className="segmented" role="group" aria-labelledby="num-system-label">
                 {SYSTEMS.map((key) => (
@@ -155,7 +155,7 @@ export default function NumberingSection() {
             </div>
             <div className="num__control">
               <span className="num__control-label" id="num-dentition-label">
-                Dentiție
+                Dentition
               </span>
               <div className="segmented" role="group" aria-labelledby="num-dentition-label">
                 {DENTITIONS.map((d) => (
@@ -169,7 +169,7 @@ export default function NumberingSection() {
                     <span className="num__count" aria-hidden="true">
                       {d.count}
                     </span>
-                    <span className="visually-hidden"> ({d.count} de dinți)</span>
+                    <span className="visually-hidden"> ({d.count} teeth)</span>
                   </button>
                 ))}
               </div>
@@ -184,7 +184,7 @@ export default function NumberingSection() {
                 <Filter size={13} aria-hidden="true" />
                 {TYPE_LABELS[typeFilter].plural}
                 <X size={14} aria-hidden="true" />
-                <span className="visually-hidden"> — elimină filtrul</span>
+                <span className="visually-hidden">: remove the filter</span>
               </button>
             ) : null}
           </div>
@@ -205,16 +205,16 @@ export default function NumberingSection() {
                 />
               </div>
             ) : teethRes.error ? (
-              <ErrorState what="dinții" error={teethRes.error} onRetry={teethRes.reload} retrying={teethRes.loading} />
+              <ErrorState what="the teeth" error={teethRes.error} onRetry={teethRes.reload} retrying={teethRes.loading} />
             ) : (
-              <div className="num__chart-skeleton" aria-busy="true" aria-label="Se încarcă odontograma">
+              <div className="num__chart-skeleton" aria-busy="true" aria-label="Loading the odontogram">
                 <div className="skeleton" />
                 <div className="skeleton" />
               </div>
             )}
             <p className="num__hint">
               <MousePointerClick size={15} aria-hidden="true" />
-              Click pe un dinte pentru fișa completă: straturi, rădăcini, erupție și model 3D.
+              Click a tooth for its full profile: layers, roots, eruption and 3D model.
             </p>
           </div>
 
@@ -232,21 +232,21 @@ export default function NumberingSection() {
 
 function SystemCard({ info, active }: { info: NumberingSystemInfo; active: boolean }) {
   return (
-    <article className={cx('num__sys', active && 'is-active')} aria-labelledby={`sistem-${info.key}`}>
+    <article className={cx('num__sys', active && 'is-active')} aria-labelledby={`system-${info.key}`}>
       <header className="num__sys-head">
-        <h3 id={`sistem-${info.key}`} className="num__sys-name">
+        <h3 id={`system-${info.key}`} className="num__sys-name">
           {info.name}
         </h3>
         {active ? (
           <span className="num__sys-active">
-            <span className="visually-hidden">Sistem </span>activ
+            <span className="visually-hidden">System </span>active
           </span>
         ) : null}
       </header>
       <p className="num__sys-tag">{SYSTEM_TAGS[info.key]}</p>
       <p className="num__sys-desc">{info.description}</p>
       <div className="num__sys-example">
-        <span className="num__sys-example-label">Primul molar superior drept</span>
+        <span className="num__sys-example-label">Upper right first molar</span>
         <span className="num__sys-example-value">
           {info.key === 'palmer' ? <PalmerGlyph palmer={info.example} /> : info.example}
         </span>
@@ -281,7 +281,7 @@ function Decoder({ tooth, numbering }: { tooth: Tooth | undefined; numbering: Nu
     <div className="num__decoder" style={{ '--tc': typeColor } as CSSVars}>
       <div className="num__decoder-head">
         <div className="num__decoder-titles">
-          <p className="num__decoder-kicker">Decodor</p>
+          <p className="num__decoder-kicker">Decoder</p>
           <h3 className="num__decoder-name">{tooth.name}</h3>
           <p className="num__decoder-meta">
             <span className="num__type-dot" aria-hidden="true" />
@@ -297,7 +297,7 @@ function Decoder({ tooth, numbering }: { tooth: Tooth | undefined; numbering: Nu
           </p>
         </div>
         <button type="button" className="btn btn-sm num__open" onClick={() => store.selectTooth(tooth.fdi)}>
-          Deschide fișa
+          Open profile
           <ArrowUpRight size={14} aria-hidden="true" />
         </button>
       </div>
@@ -315,15 +315,15 @@ function Decoder({ tooth, numbering }: { tooth: Tooth | undefined; numbering: Nu
             </span>
           </dd>
           <dd className="num__tile-caption">
-            <span className="num__cap-q">cadranul {tooth.quadrant}</span> ·{' '}
-            <span className="num__cap-p">poziția {tooth.position}</span>
+            <span className="num__cap-q">quadrant {tooth.quadrant}</span> ·{' '}
+            <span className="num__cap-p">position {tooth.position}</span>
           </dd>
         </div>
         <div className={cx('num__tile', numbering === 'universal' && 'is-active')}>
           <dt>Universal</dt>
           <dd className="num__tile-value">{tooth.universal}</dd>
           <dd className="num__tile-caption">
-            {primary ? `litera ${tooth.universal} din A–T` : `nr. ${tooth.universal} din 32`}
+            {primary ? `letter ${tooth.universal} of A–T` : `no. ${tooth.universal} of 32`}
           </dd>
         </div>
         <div className={cx('num__tile', numbering === 'palmer' && 'is-active')}>
@@ -332,7 +332,7 @@ function Decoder({ tooth, numbering }: { tooth: Tooth | undefined; numbering: Nu
             <PalmerGlyph palmer={tooth.palmer} />
           </dd>
           <dd className="num__tile-caption">
-            {primary ? `litera ${palmerValue}` : `poziția ${palmerValue}`} · {place}
+            {primary ? `letter ${palmerValue}` : `position ${palmerValue}`} · {place}
           </dd>
         </div>
       </dl>
@@ -343,28 +343,28 @@ function Decoder({ tooth, numbering }: { tooth: Tooth | undefined; numbering: Nu
 /* ------------------------------------------------------------------------------------------------ */
 
 const QUAD_CELLS = [
-  { q: 1, side: 'dreapta', jaw: 'sus' },
-  { q: 2, side: 'stânga', jaw: 'sus' },
-  { q: 4, side: 'dreapta', jaw: 'jos' },
-  { q: 3, side: 'stânga', jaw: 'jos' },
+  { q: 1, side: 'right', jaw: 'upper' },
+  { q: 2, side: 'left', jaw: 'upper' },
+  { q: 4, side: 'right', jaw: 'lower' },
+  { q: 3, side: 'left', jaw: 'lower' },
 ] as const;
 
 function QuadrantLegend({ active, primary }: { active: number | null; primary: boolean }) {
   return (
     <div className="num__legend">
-      <p className="num__decoder-kicker">Cadranele</p>
+      <p className="num__decoder-kicker">Quadrants</p>
       <div className="num__legend-body">
         <div
           className="num__quads"
           role="img"
-          aria-label="Cadranele FDI privite din fața pacientului: 1 dreapta-sus, 2 stânga-sus, 3 stânga-jos, 4 dreapta-jos; la dinții temporari 5, 6, 7 și 8."
+          aria-label="FDI quadrants seen from the front of the patient: 1 upper right, 2 upper left, 3 lower left, 4 lower right; 5, 6, 7 and 8 for primary teeth."
         >
           {QUAD_CELLS.map((c) => (
             <div key={c.q} className={cx('num__quad', active === c.q && 'is-on', `num__quad--${c.q}`)}>
               <span className="num__quad-n">{primary ? c.q + 4 : c.q}</span>
               <span className="num__quad-alt">/ {primary ? c.q : c.q + 4}</span>
               <span className="num__quad-label">
-                {c.side} · {c.jaw}
+                {c.jaw} {c.side}
               </span>
             </div>
           ))}
@@ -373,9 +373,9 @@ function QuadrantLegend({ active, primary }: { active: number | null; primary: b
           </span>
         </div>
         <p className="num__legend-text">
-          Cadranele se numără în sensul acelor de ceasornic, privind pacientul din față: <strong>1–4</strong> la dinții
-          permanenți și <strong>5–8</strong> la cei temporari. A doua cifră FDI indică poziția față de linia mediană — de
-          la <strong>1</strong> (incisivul central) la <strong>8</strong> (molarul de minte).
+          Quadrants are numbered clockwise, facing the patient: <strong>1–4</strong> for permanent teeth and{' '}
+          <strong>5–8</strong> for primary teeth. The second FDI digit gives the position from the midline, from{' '}
+          <strong>1</strong> (central incisor) to <strong>8</strong> (wisdom tooth).
         </p>
       </div>
     </div>

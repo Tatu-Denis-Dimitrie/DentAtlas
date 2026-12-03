@@ -1,5 +1,5 @@
 /**
- * Hero (#acasa) — first impression of the landing page (docs/SPEC.md §5.5): headline with gradient text, lead,
+ * Hero (#home) — first impression of the landing page (docs/SPEC.md §5.5): headline with gradient text, lead,
  * two CTAs, mini stats, and on the right a 3D showcase of the lower left first molar (FDI 36) rendered by
  * ToothViewer3D in "showcase" mode, framed by glows, orbit lines and floating layer chips.
  */
@@ -13,9 +13,9 @@ import './Hero.css';
 const SHOWCASE_FDI = 36;
 
 const STATS = [
-  { value: '32', label: 'dinți permanenți' },
-  { value: '20', label: 'dinți temporari' },
-  { value: '9', label: 'straturi anatomice' },
+  { value: '32', label: 'permanent teeth' },
+  { value: '20', label: 'primary teeth' },
+  { value: '9', label: 'anatomical layers' },
 ] as const;
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
@@ -25,7 +25,7 @@ export default function Hero() {
   const tooth = data?.find((t) => t.fdi === SHOWCASE_FDI);
 
   return (
-    <section id="acasa" className="hero" aria-labelledby="hero-title">
+    <section id="home" className="hero" aria-labelledby="hero-title">
       <div className="hero__bg" aria-hidden="true">
         <div className="hero__aurora hero__aurora--a" />
         <div className="hero__aurora hero__aurora--b" />
@@ -37,25 +37,24 @@ export default function Hero() {
       <div className="container hero__inner">
         <div className="hero__copy">
           <p className="eyebrow hero__in" style={delay(0)}>
-            Atlas dentar interactiv 3D
+            Interactive 3D dental atlas
           </p>
           <h1 id="hero-title" className="hero__title hero__in" style={delay(90)}>
-            <span className="hero__line">Descoperă anatomia</span>{' '}
-            <span className="hero__line gradient-text">fiecărui dinte</span>
+            <span className="hero__line">Discover the anatomy</span>{' '}
+            <span className="hero__line gradient-text">of every tooth</span>
           </h1>
           <p className="hero__lead hero__in" style={delay(180)}>
-            Toți cei 32 de dinți permanenți și cei 20 de dinți temporari, așezați pe arcade într-un model 3D
-            interactiv. Apasă pe oricare dintre ei și privește-l în secțiune: smalț, dentină, pulpă, nervi și vase de
-            sânge.
+            All 32 permanent and 20 primary teeth, arranged on the dental arches in an interactive 3D model. Click any
+            of them to see it in section: enamel, dentin, pulp, nerves and blood vessels.
           </p>
           <div className="hero__ctas hero__in" style={delay(270)}>
-            <a className="btn btn-primary btn-lg hero__cta" href="#explorare">
-              Explorează dantura
+            <a className="btn btn-primary btn-lg hero__cta" href="#explore">
+              Explore the teeth
               <ArrowRight size={18} aria-hidden="true" />
             </a>
-            <a className="btn btn-ghost btn-lg hero__ghost" href="#anatomie">
+            <a className="btn btn-ghost btn-lg hero__ghost" href="#anatomy">
               <Layers size={18} aria-hidden="true" />
-              Vezi straturile
+              See the layers
             </a>
           </div>
           <dl className="hero__stats hero__in" style={delay(360)}>
@@ -71,11 +70,11 @@ export default function Hero() {
         <HeroShowcase fdi={SHOWCASE_FDI} tooth={tooth} failed={!!error} style={delay(160)} />
       </div>
 
-      <a className="hero__scroll" href="#explorare">
+      <a className="hero__scroll" href="#explore">
         <span className="hero__mouse" aria-hidden="true">
           <span />
         </span>
-        <span>Derulează</span>
+        <span>Scroll</span>
       </a>
     </section>
   );

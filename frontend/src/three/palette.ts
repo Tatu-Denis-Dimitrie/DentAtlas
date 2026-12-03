@@ -29,17 +29,17 @@ export const LAYER_COLORS: Record<LayerKey, string> = {
   nerves: '#ffd54a',
 };
 
-/** Romanian fallback labels (used before /api/layers has loaded). */
+/** Fallback labels (used before /api/layers has loaded). */
 export const LAYER_LABELS: Record<LayerKey, string> = {
-  gingiva: 'Gingie',
-  bone: 'Os alveolar',
-  pdl: 'Ligament parodontal',
-  cementum: 'Cement',
-  enamel: 'Smalț',
-  dentin: 'Dentină',
-  pulp: 'Pulpă dentară',
-  vessels: 'Vase de sânge',
-  nerves: 'Nervi',
+  gingiva: 'Gingiva',
+  bone: 'Alveolar bone',
+  pdl: 'Periodontal ligament',
+  cementum: 'Cementum',
+  enamel: 'Enamel',
+  dentin: 'Dentin',
+  pulp: 'Dental pulp',
+  vessels: 'Blood vessels',
+  nerves: 'Nerves',
 };
 
 export const LAYER_CATEGORY: Record<LayerKey, LayerCategory> = {

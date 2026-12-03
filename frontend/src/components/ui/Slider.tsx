@@ -18,7 +18,7 @@ export interface SliderProps {
   centered?: boolean;
   /** Visually hide the label row (it stays available to screen readers). */
   hideLabel?: boolean;
-  /** Optional captions under the track ends, e.g. ["Închisă", "Deschisă"]. */
+  /** Optional captions under the track ends, e.g. ["Closed", "Open"]. */
   endLabels?: [string, string];
   className?: string;
 }

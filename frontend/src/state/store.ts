@@ -206,13 +206,13 @@ export function useAppStore<T>(selector: (s: AppState) => T, isEqual: (a: T, b: 
 }
 
 /**
- * Keeps `?dinte=<fdi>` in the URL in sync with the selected tooth (deep links), without touching the #hash
+ * Keeps `?tooth=<fdi>` in the URL in sync with the selected tooth (deep links), without touching the #hash
  * (which is used for section anchors). Call once from main.tsx.
  */
 export function initUrlSync(): void {
   if (typeof window === 'undefined') return;
   const params = new URLSearchParams(window.location.search);
-  const fromUrl = Number(params.get('dinte'));
+  const fromUrl = Number(params.get('tooth'));
   if (Number.isInteger(fromUrl) && fromUrl >= 11 && fromUrl <= 85 && fromUrl % 10 >= 1) {
     store.selectTooth(fromUrl);
   }
@@ -221,8 +221,8 @@ export function initUrlSync(): void {
     if (state.selectedFdi === last) return;
     last = state.selectedFdi;
     const url = new URL(window.location.href);
-    if (last == null) url.searchParams.delete('dinte');
-    else url.searchParams.set('dinte', String(last));
+    if (last == null) url.searchParams.delete('tooth');
+    else url.searchParams.set('tooth', String(last));
     window.history.replaceState(window.history.state, '', url);
   });
 }

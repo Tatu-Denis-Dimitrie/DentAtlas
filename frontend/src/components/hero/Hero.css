@@ -114,7 +114,7 @@
 }
 
 .hero__title .gradient-text {
-  /* keep descenders (ț, ă) inside the clipped background */
+  /* keep descenders inside the clipped background */
   padding-bottom: 0.08em;
   background-image: linear-gradient(100deg, #b9fff3 0%, #5eead4 28%, #38bdf8 62%, #b39dfb 100%);
   background-size: 140% 100%;

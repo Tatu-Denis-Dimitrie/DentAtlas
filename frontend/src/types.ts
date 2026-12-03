@@ -52,7 +52,7 @@ export interface ToothDimensions {
 export interface ToothRoots {
   /** Number of roots modelled (typical anatomy). */
   count: number;
-  /** Romanian names of the roots, e.g. ["mezio-vestibulară", "disto-vestibulară", "palatinală"]. */
+  /** Names of the roots, e.g. ["mesiobuccal", "distobuccal", "palatal"]. */
   names: string[];
   /** Typical canal count as display text, e.g. "3–4". */
   canals: string;
@@ -91,19 +91,19 @@ export interface Tooth {
   position: number;
   type: ToothType;
   kind: ToothKind;
-  /** Full Romanian name, e.g. "Incisiv central superior drept". */
+  /** Full name, e.g. "Upper right central incisor". */
   name: string;
-  /** Short Romanian name, e.g. "Incisiv central". */
+  /** Short name, e.g. "Central incisor". */
   shortName: string;
-  /** Popular name if any, e.g. "Măseaua de minte". */
+  /** Popular name if any, e.g. "Wisdom tooth". */
   popularName?: string | null;
   description: string;
   functions: string[];
-  /** Eruption age as display text, e.g. "7–8 ani" or "8–12 luni". */
+  /** Eruption age as display text, e.g. "7–8 years" or "8–12 months". */
   eruption: string;
-  /** Age at root completion, e.g. "10 ani". */
+  /** Age at root completion, e.g. "10 years". */
   rootCompletion: string;
-  /** Primary teeth only: age at which the tooth is shed, e.g. "6–7 ani". */
+  /** Primary teeth only: age at which the tooth is shed, e.g. "6–7 years". */
   exfoliation?: string | null;
   dimensions: ToothDimensions;
   roots: ToothRoots;
@@ -115,7 +115,7 @@ export interface Tooth {
 
 export interface ToothLayer {
   key: LayerKey;
-  /** Romanian name, e.g. "Smalț". */
+  /** Layer name, e.g. "Enamel". */
   name: string;
   /** Latin / scientific name, e.g. "Enamelum". */
   scientificName: string;
@@ -134,9 +134,9 @@ export interface ToothLayer {
 
 export interface ToothTypeInfo {
   type: ToothType;
-  /** e.g. "Incisiv" */
+  /** e.g. "Incisor" */
   name: string;
-  /** e.g. "Incisivi" */
+  /** e.g. "Incisors" */
   pluralName: string;
   permanentCount: number;
   primaryCount: number;
@@ -184,7 +184,7 @@ export interface QuizQuestion {
   options: string[];
   correctIndex: number;
   explanation: string;
-  /** e.g. "Anatomie", "Straturi", "Erupție", "Numerotare" */
+  /** e.g. "Anatomy", "Layers", "Eruption", "Numbering" */
   category: string;
   relatedFdi?: number | null;
   relatedLayer?: LayerKey | null;

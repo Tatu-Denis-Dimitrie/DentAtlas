@@ -1,5 +1,5 @@
 /**
- * FactsSection (#curiozitati) — "Curiozități": bento grid with the overview stats as animated numbers (count-up when
+ * FactsSection (#facts): bento grid with the overview stats as animated numbers (count-up when
  * they scroll into view; only the numeric part animates: "96%", "0,2 mm", "3–4") and the facts as icon cards.
  * docs/SPEC.md §5.5 item 7.
  */
@@ -79,24 +79,24 @@ export default function FactsSection() {
   const { data, error, loading, reload } = useOverview();
 
   return (
-    <section id="curiozitati" className="section facts" aria-labelledby="curiozitati-title">
+    <section id="facts" className="section facts" aria-labelledby="facts-title">
       <div className="sx-ambient facts__ambient" aria-hidden="true" />
       <div className="container sx-rel">
         <SectionHead
-          id="curiozitati"
+          id="facts"
           align="center"
-          eyebrow="Știai că?"
+          eyebrow="Did you know?"
           title={
             <>
-              Curiozități <span className="gradient-text">dentare</span>
+              Dental <span className="gradient-text">facts</span>
             </>
           }
-          lead="Cifre și fapte surprinzătoare despre structurile mici care lucrează pentru tine la fiecare înghițitură, o viață întreagă."
+          lead="Surprising numbers and facts about the small structures that work for you with every bite, for a lifetime."
         />
         {data ? (
           <Bento stats={data.stats} facts={data.facts} />
         ) : error ? (
-          <ErrorState what="curiozitățile" error={error} onRetry={reload} retrying={loading} />
+          <ErrorState what="the facts" error={error} onRetry={reload} retrying={loading} />
         ) : (
           <BentoSkeleton />
         )}
@@ -205,7 +205,7 @@ function FactTile({ fact, variant, delay }: { fact: OverviewFact; variant: FactV
 
 function BentoSkeleton() {
   return (
-    <div className="facts__grid" aria-busy="true" aria-label="Se încarcă curiozitățile">
+    <div className="facts__grid" aria-busy="true" aria-label="Loading the facts">
       {[0, 1].map((i) => (
         <div key={`s${i}`} className="facts__tile facts__stat skeleton" aria-hidden="true" />
       ))}

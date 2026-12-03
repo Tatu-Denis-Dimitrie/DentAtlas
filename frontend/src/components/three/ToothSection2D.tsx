@@ -40,9 +40,9 @@ const CLASS_LABEL: Record<Exclude<SectionClass, 'background'>, string> = {
   enamel: LAYER_LABELS.enamel,
   dentin: LAYER_LABELS.dentin,
   pulp: LAYER_LABELS.pulp,
-  artery: 'Arteră',
-  vein: 'Venă',
-  nerve: 'Nerv',
+  artery: 'Artery',
+  vein: 'Vein',
+  nerve: 'Nerve',
 };
 const CLASS_DOT: Record<Exclude<SectionClass, 'background'>, string> = {
   ...LAYER_COLORS,
@@ -160,13 +160,13 @@ export default function ToothSection2D({
     return { cls, x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 };
   };
 
-  const planeName = sample?.plane === 'mesiodistal' ? 'mezio-distală' : 'vestibulo-orală';
+  const planeName = sample?.plane === 'mesiodistal' ? 'Mesiodistal' : 'Buccolingual';
 
   return (
     <figure
       className={['sec2d', interactive ? 'sec2d--interactive' : '', className].filter(Boolean).join(' ')}
       style={{ aspectRatio: `${W} / ${H}` }}
-      aria-label={`Secțiune ${planeName} prin ${tooth.name.toLowerCase()}`}
+      aria-label={`${planeName} section through the ${tooth.name.toLowerCase()}`}
       onPointerMove={interactive ? (e) => setHover(classAt(e)) : undefined}
       onPointerLeave={interactive ? () => setHover(null) : undefined}
       onClick={
@@ -182,9 +182,9 @@ export default function ToothSection2D({
       {!sample && !error && <div className="sec2d__loading skeleton" aria-hidden="true" />}
       {error && (
         <div className="tv3d__error" role="alert">
-          <p>Secțiunea nu a putut fi generată.</p>
+          <p>The section could not be generated.</p>
           <button type="button" className="btn btn-sm" onClick={() => setAttempt((n) => n + 1)}>
-            Reîncearcă
+            Try again
           </button>
         </div>
       )}

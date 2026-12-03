@@ -39,7 +39,7 @@ export interface StageSkeletonProps {
 }
 
 /** Loading placeholder for the explorer stage: pulsing arches (3D) or chart rows (odontogram). */
-export default function StageSkeleton({ label = 'Se încarcă dantura…', variant = 'arch', className }: StageSkeletonProps) {
+export default function StageSkeleton({ label = 'Loading the dentition…', variant = 'arch', className }: StageSkeletonProps) {
   return (
     <div className={cx('xskel', className)} role="status" aria-live="polite">
       {variant === 'arch' ? (

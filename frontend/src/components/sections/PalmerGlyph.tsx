@@ -7,10 +7,10 @@ import './PalmerGlyph.css';
 
 /** Corner symbol → which sides of the number carry the quadrant lines, and the quadrant name. */
 const CORNERS = {
-  '┘': { cls: 'pg--ur', name: 'cadranul superior drept' },
-  '└': { cls: 'pg--ul', name: 'cadranul superior stâng' },
-  '┐': { cls: 'pg--lr', name: 'cadranul inferior drept' },
-  '┌': { cls: 'pg--ll', name: 'cadranul inferior stâng' },
+  '┘': { cls: 'pg--ur', name: 'upper right quadrant' },
+  '└': { cls: 'pg--ul', name: 'upper left quadrant' },
+  '┐': { cls: 'pg--lr', name: 'lower right quadrant' },
+  '┌': { cls: 'pg--ll', name: 'lower left quadrant' },
 } as const;
 
 type Corner = keyof typeof CORNERS;

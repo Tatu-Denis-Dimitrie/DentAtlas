@@ -76,15 +76,15 @@ public class CatalogTests
     {
         foreach (var t in Teeth)
         {
-            var jaw = t.Jaw == Jaw.Upper ? "superior" : "inferior";
-            var side = t.Side == Side.Right ? "drept" : "stâng";
-            Assert.Equal($"{t.ShortName} {jaw} {side}", t.Name);
-            Assert.Equal(t.Dentition == Dentition.Primary, t.ShortName.Contains("temporar"));
+            var jaw = t.Jaw == Jaw.Upper ? "Upper" : "Lower";
+            var side = t.Side == Side.Right ? "right" : "left";
+            Assert.Equal($"{jaw} {side} {char.ToLowerInvariant(t.ShortName[0])}{t.ShortName[1..]}", t.Name);
+            Assert.Equal(t.Dentition == Dentition.Primary, t.ShortName.StartsWith("Primary "));
         }
 
-        Assert.Equal("Primul molar superior drept", ToothCatalog.Find(16)!.Name);
-        Assert.Equal("Incisiv central temporar superior drept", ToothCatalog.Find(51)!.Name);
-        Assert.Equal("Măseaua de minte", ToothCatalog.Find(38)!.PopularName);
+        Assert.Equal("Upper right first molar", ToothCatalog.Find(16)!.Name);
+        Assert.Equal("Upper right primary central incisor", ToothCatalog.Find(51)!.Name);
+        Assert.Equal("Wisdom tooth", ToothCatalog.Find(38)!.PopularName);
     }
 
     [Fact]
@@ -170,15 +170,15 @@ public class CatalogTests
     {
         var expected = new (LayerKey Key, string Name, LayerCategory Category, string Color)[]
         {
-            (LayerKey.Gingiva, "Gingie", LayerCategory.Support, "#e7848f"),
-            (LayerKey.Bone, "Os alveolar", LayerCategory.Support, "#d8c8ad"),
-            (LayerKey.Pdl, "Ligament parodontal", LayerCategory.Support, "#f4a7b9"),
-            (LayerKey.Cementum, "Cement", LayerCategory.Hard, "#cfae72"),
-            (LayerKey.Enamel, "Smalț", LayerCategory.Hard, "#f4f0e6"),
-            (LayerKey.Dentin, "Dentină", LayerCategory.Hard, "#e9c98b"),
-            (LayerKey.Pulp, "Pulpă dentară", LayerCategory.Soft, "#ef6f7f"),
-            (LayerKey.Vessels, "Vase de sânge", LayerCategory.Soft, "#e5484d"),
-            (LayerKey.Nerves, "Nervi", LayerCategory.Soft, "#ffd54a"),
+            (LayerKey.Gingiva, "Gingiva", LayerCategory.Support, "#e7848f"),
+            (LayerKey.Bone, "Alveolar bone", LayerCategory.Support, "#d8c8ad"),
+            (LayerKey.Pdl, "Periodontal ligament", LayerCategory.Support, "#f4a7b9"),
+            (LayerKey.Cementum, "Cementum", LayerCategory.Hard, "#cfae72"),
+            (LayerKey.Enamel, "Enamel", LayerCategory.Hard, "#f4f0e6"),
+            (LayerKey.Dentin, "Dentin", LayerCategory.Hard, "#e9c98b"),
+            (LayerKey.Pulp, "Dental pulp", LayerCategory.Soft, "#ef6f7f"),
+            (LayerKey.Vessels, "Blood vessels", LayerCategory.Soft, "#e5484d"),
+            (LayerKey.Nerves, "Nerves", LayerCategory.Soft, "#ffd54a"),
         };
 
         var layers = LayerCatalog.All;
@@ -239,7 +239,7 @@ public class CatalogTests
         Assert.Equal(quiz.Count, quiz.Select(q => q.Id).Distinct().Count());
         Assert.Equal(quiz.Count, quiz.Select(q => q.Question).Distinct().Count());
 
-        var categories = new HashSet<string> { "Anatomie", "Straturi", "Erupție", "Numerotare", "Funcții" };
+        var categories = new HashSet<string> { "Anatomy", "Layers", "Eruption", "Numbering", "Functions" };
         foreach (var q in quiz)
         {
             Assert.False(string.IsNullOrWhiteSpace(q.Question));

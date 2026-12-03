@@ -89,20 +89,20 @@ export default function ArchCanvas({ teeth, className }: ArchCanvasProps) {
     <div
       ref={hostRef}
       className={['arch', className].filter(Boolean).join(' ')}
-      aria-label="Arcadele dentare în 3D. Trage pentru a roti, folosește rotița pentru zoom, click pe un dinte pentru detalii."
+      aria-label="The dental arches in 3D. Drag to rotate, scroll to zoom, click a tooth for details."
       role="img"
     >
       {status === 'loading' && (
         <div className="tv3d__status" role="status">
           <span className="tv3d__spinner" aria-hidden="true" />
-          Se generează dinții…
+          Generating the teeth…
         </div>
       )}
       {status === 'error' && (
         <div className="tv3d__error" role="alert">
-          <p>Scena 3D nu a putut fi afișată.</p>
+          <p>The 3D scene could not be displayed.</p>
           <button type="button" className="btn btn-sm" onClick={() => setAttempt((n) => n + 1)}>
-            Reîncearcă
+            Try again
           </button>
         </div>
       )}

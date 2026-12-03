@@ -1,6 +1,6 @@
 /**
  * Page composition (docs/SPEC.md §5.5). Section order and anchor ids are part of the contract:
- *   #acasa (Hero) · #explorare (3D explorer) · #anatomie · #tipuri · #numerotare · #curiozitati · #quiz
+ *   #home (Hero) · #explore (3D explorer) · #anatomy · #types · #numbering · #facts · #quiz
  */
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
@@ -16,8 +16,8 @@ import QuizSection from './components/sections/QuizSection'
 export default function App() {
   return (
     <>
-      <a className="skip-link" href="#explorare">
-        Sari la explorator
+      <a className="skip-link" href="#explore">
+        Skip to the explorer
       </a>
       <Navbar />
       <main id="main">

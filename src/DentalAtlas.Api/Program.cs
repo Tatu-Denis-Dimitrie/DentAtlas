@@ -12,7 +12,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IToothRepository, ToothRepository>();
 
 // JSON contract (docs/SPEC.md §4): camelCase (web defaults), enums as kebab-case strings ("first-molar"),
-// and no \u-escaping of Romanian diacritics or of the Palmer symbols ┘└┐┌.
+// and no \u-escaping of non-ASCII text such as en dashes or the Palmer symbols ┘└┐┌.
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.KebabCaseLower));

@@ -3,12 +3,12 @@ using static DentalAtlas.Api.Data.T;
 
 namespace DentalAtlas.Api.Data;
 
-/// <summary>Primary (deciduous, "milk") teeth — FDI quadrants 5–8. Measurements: Wheeler-style averages.</summary>
+/// <summary>Primary (deciduous, "baby") teeth: FDI quadrants 5–8. Measurements: Wheeler-style averages.</summary>
 internal static class PrimaryTeeth
 {
-    private static readonly string[] FourUpperCusps = ["mezio-vestibular", "disto-vestibular", "mezio-palatinal", "disto-palatinal"];
-    private static readonly string[] FourLowerCusps = ["mezio-vestibular", "disto-vestibular", "mezio-lingual", "disto-lingual"];
-    private static readonly string[] FiveLowerCusps = ["mezio-vestibular", "disto-vestibular", "distal", "mezio-lingual", "disto-lingual"];
+    private static readonly string[] FourUpperCusps = ["mesiobuccal", "distobuccal", "mesiopalatal", "distopalatal"];
+    private static readonly string[] FourLowerCusps = ["mesiobuccal", "distobuccal", "mesiolingual", "distolingual"];
+    private static readonly string[] FiveLowerCusps = ["mesiobuccal", "distobuccal", "distal", "mesiolingual", "distolingual"];
     private const string ThinEnamel = "≈ 1 mm";
 
     public static readonly ToothTemplate[] Templates =
@@ -17,305 +17,305 @@ internal static class PrimaryTeeth
         new()
         {
             Dentition = Dentition.Primary, Jaw = Jaw.Upper, Position = 1, Kind = ToothKind.CentralIncisor,
-            ShortName = "Incisiv central temporar",
+            ShortName = "Primary central incisor",
             Description =
-                "Incisivul de lapte cu cea mai lată coroană — mai lată decât înaltă, trăsătură unică printre incisivi. Fața vestibulară este netedă, fără mameloni, " +
-                "iar la colet se observă o constricție pronunțată. Rădăcina este lungă față de coroană și înclinată vestibular, " +
-                "lăsând loc germenului dintelui permanent, situat spre palat.",
+                "The primary incisor with the widest crown, wider than it is tall, a feature unique among incisors. The labial surface is smooth, without mamelons, " +
+                "and the neck shows a marked constriction. The root is long compared with the crown and tilts labially, " +
+                "leaving room for the germ of the permanent tooth on the palatal side.",
             Functions =
             [
-                "Taie alimentele moi ale copilului mic",
-                "Ajută la dezvoltarea vorbirii",
-                "Păstrează spațiul pentru incisivul permanent",
+                "Cuts the soft food of a young child",
+                "Helps speech develop",
+                "Keeps the space for the permanent incisor",
             ],
-            Eruption = "8–12 luni", RootCompletion = "1,5 ani", Exfoliation = "6–7 ani",
+            Eruption = "8–12 months", RootCompletion = "1.5 years", Exfoliation = "6–7 years",
             Dims = new(6.0, 10.0, 6.5, 4.5, 5.0, 4.0),
             Roots = Roots(1, SingleRoot, "1", 1,
-                "O singură rădăcină conică, aproape dublă față de coroană, care se resoarbe treptat sub presiunea incisivului permanent în erupție."),
-            Cusps = Cusps(0, [], "Nu are cuspizi; marginea incizală este dreaptă și nu prezintă mameloni."),
+                "A single conical root, almost twice as long as the crown, which resorbs gradually under the pressure of the erupting permanent incisor."),
+            Cusps = Cusps(0, [], "No cusps; the incisal edge is straight and has no mamelons."),
             Enamel = Note(ThinEnamel,
-                "Smalțul este subțire și mai alb decât la dinții permanenți; se termină brusc la colet, unde formează o creastă cervicală."),
-            Dentin = Note(null, "Stratul de dentină este subțire, așa că o carie ajunge repede la pulpă."),
-            Pulp = Note(null, "Camera pulpară este mare raportat la dimensiunea dintelui, cu coarne pulpare proeminente."),
+                "The enamel is thin and whiter than in permanent teeth; it ends abruptly at the neck, where it forms a cervical ridge."),
+            Dentin = Note(null, "The dentin layer is thin, so decay reaches the pulp quickly."),
+            Pulp = Note(null, "The pulp chamber is large for the size of the tooth, with prominent pulp horns."),
             ClinicalNotes =
             [
-                "Este primul afectat de caria de biberon, provocată de băuturile dulci consumate des, mai ales noaptea.",
-                "Un traumatism la acest dinte poate afecta smalțul incisivului permanent aflat dedesubt (hipoplazie Turner).",
-                "Pierderea lui prematură influențează vorbirea și estetica, dar rareori spațiul de pe arcadă.",
+                "It is the first tooth affected by early childhood (baby bottle) caries, caused by frequent sugary drinks, especially at night.",
+                "Trauma to this tooth can damage the enamel of the permanent incisor below it (Turner's hypoplasia).",
+                "Losing it early affects speech and appearance, but rarely the space in the arch.",
             ],
-            FunFact = "Germenii dinților de lapte încep să se formeze încă din a șasea – a opta săptămână de viață intrauterină.",
+            FunFact = "The germs of the baby teeth start to form as early as the sixth to eighth week of life in the womb.",
         },
         new()
         {
             Dentition = Dentition.Primary, Jaw = Jaw.Upper, Position = 2, Kind = ToothKind.LateralIncisor,
-            ShortName = "Incisiv lateral temporar",
+            ShortName = "Primary lateral incisor",
             Description =
-                "Seamănă cu incisivul central temporar, dar este mai mic și mai îngust, cu unghiurile incizale mai rotunjite. " +
-                "Coroana are o constricție cervicală marcată, iar fața palatinală prezintă un cingulum și creste marginale discrete. " +
-                "Rădăcina este unică, lungă și subțire.",
+                "Similar to the primary central incisor but smaller and narrower, with rounder incisal angles. " +
+                "The crown has a marked cervical constriction, and the palatal surface shows a discreet cingulum and marginal ridges. " +
+                "The root is single, long and thin.",
             Functions =
             [
-                "Taie alimentele",
-                "Contribuie la vorbire și la estetica zâmbetului copilului",
-                "Menține spațiul pentru incisivul lateral permanent",
+                "Cuts food",
+                "Contributes to speech and to the child's smile",
+                "Keeps the space for the permanent lateral incisor",
             ],
-            Eruption = "9–13 luni", RootCompletion = "2 ani", Exfoliation = "7–8 ani",
+            Eruption = "9–13 months", RootCompletion = "2 years", Exfoliation = "7–8 years",
             Dims = new(5.6, 11.4, 5.1, 3.7, 4.0, 3.7),
-            Roots = Roots(1, SingleRoot, "1", 1, "O singură rădăcină lungă și subțire, care se resoarbe treptat înaintea căderii dintelui."),
-            Cusps = Cusps(0, [], "Nu are cuspizi; marginea incizală este scurtă, cu unghiuri rotunjite."),
-            Enamel = Note(ThinEnamel, "Smalț subțire, alb-lăptos, care se uzează relativ ușor."),
-            Dentin = Note(null, "Dentina are o grosime redusă, iar tubulii dentinari sunt mai largi decât la dinții permanenți."),
-            Pulp = Note(null, "Pulpă voluminoasă, cu un canal larg; resorbția rădăcinii scurtează treptat canalul."),
+            Roots = Roots(1, SingleRoot, "1", 1, "A single long, thin root that resorbs gradually before the tooth falls out."),
+            Cusps = Cusps(0, [], "No cusps; the incisal edge is short, with rounded angles."),
+            Enamel = Note(ThinEnamel, "Thin, milky-white enamel that wears relatively easily."),
+            Dentin = Note(null, "The dentin is thin, and its tubules are wider than in permanent teeth."),
+            Pulp = Note(null, "A bulky pulp with a wide canal; root resorption gradually shortens the canal."),
             ClinicalNotes =
             [
-                "Ca și incisivul central temporar, este expus cariei de biberon.",
-                "Spațiile dintre incisivii temporari sunt normale și chiar de dorit.",
-                "Uneori lipsește sau este unit cu incisivul central (dinți fuzionați).",
+                "Like the primary central incisor, it is exposed to early childhood caries.",
+                "Spaces between the primary incisors are normal and even desirable.",
+                "It is sometimes missing or joined to the central incisor (fused teeth).",
             ],
-            FunFact = "Între incisivii de lapte apar adesea spații (diasteme fiziologice) — un semn bun, pentru că dinții permanenți sunt mai mari și au nevoie de loc.",
+            FunFact = "Gaps often appear between the baby incisors (physiological diastemas), a good sign, because the permanent teeth are larger and need room.",
         },
         new()
         {
             Dentition = Dentition.Primary, Jaw = Jaw.Upper, Position = 3, Kind = ToothKind.Canine,
-            ShortName = "Canin temporar",
+            ShortName = "Primary canine",
             Description =
-                "Coroana este scurtă și lată, cu un cuspid ascuțit la care — spre deosebire de caninul permanent — creasta mezială este mai lungă decât cea distală. " +
-                "Constricția cervicală este puternică, iar rădăcina lungă și subțire are peste dublul lungimii coroanei. " +
-                "Rămâne pe arcadă mult mai mult decât incisivii temporari.",
+                "The crown is short and wide, with a pointed cusp whose mesial ridge is longer than the distal one, unlike on the permanent canine. " +
+                "The cervical constriction is strong, and the long, thin root is more than twice the length of the crown. " +
+                "It stays in the mouth much longer than the primary incisors.",
             Functions =
             [
-                "Sfâșie alimentele",
-                "Ghidează mișcările mandibulei la copil",
-                "Păstrează spațiul pentru caninul permanent, care erupe târziu",
+                "Tears food",
+                "Guides the movements of the child's mandible",
+                "Keeps the space for the permanent canine, which erupts late",
             ],
-            Eruption = "16–22 luni", RootCompletion = "3 ani și 3 luni", Exfoliation = "10–12 ani",
+            Eruption = "16–22 months", RootCompletion = "3 years 3 months", Exfoliation = "10–12 years",
             Dims = new(6.5, 13.5, 7.0, 5.1, 7.0, 5.5),
-            Roots = Roots(1, SingleRoot, "1", 1, "Rădăcină unică, lungă și subțire, înclinată distal, cu secțiune triunghiulară rotunjită."),
-            Cusps = Cusps(1, ["cuspidul canin"],
-                "Un cuspid ascuțit, la care creasta mezială este mai lungă decât cea distală — invers decât la caninul permanent superior."),
-            Enamel = Note(ThinEnamel, "Smalț subțire, care se termină brusc la colet; vârful cuspidului se tocește adesea prin uzură."),
-            Dentin = Note(null, "Dentina formează o rădăcină subțire, adaptată spațiului lăsat de germenul permanent."),
-            Pulp = Note(null, "Camera pulpară are un corn pulpar înalt sub cuspid; canalul este larg și se scurtează pe măsură ce rădăcina se resoarbe."),
+            Roots = Roots(1, SingleRoot, "1", 1, "A single long, thin root, tilted distally, with a rounded triangular cross-section."),
+            Cusps = Cusps(1, ["canine cusp"],
+                "A pointed cusp whose mesial ridge is longer than the distal one, the reverse of the permanent upper canine."),
+            Enamel = Note(ThinEnamel, "Thin enamel that ends abruptly at the neck; the cusp tip often wears down."),
+            Dentin = Note(null, "The dentin forms a thin root that fits the space left by the permanent tooth germ."),
+            Pulp = Note(null, "The pulp chamber has a tall pulp horn under the cusp; the canal is wide and shortens as the root resorbs."),
             ClinicalNotes =
             [
-                "Pierderea lui prematură poate devia linia mediană și reduce spațiul pentru caninul permanent.",
-                "Uneori este extras intenționat, ca parte a tratamentului ortodontic, pentru a ghida erupția unui canin permanent deviat spre palat.",
-                "Vârful cuspidului poate fi șlefuit ușor dacă împiedică mișcările mandibulei.",
+                "Losing it early can shift the midline and reduce the space for the permanent canine.",
+                "It is sometimes extracted on purpose, as part of orthodontic treatment, to guide the eruption of a palatally displaced permanent canine.",
+                "The cusp tip can be smoothed slightly if it interferes with the movements of the mandible.",
             ],
-            FunFact = "Între caninul și incisivul lateral temporar superior există adesea un spațiu numit „spațiul primatelor”.",
+            FunFact = "There is often a gap between the upper primary canine and lateral incisor, called the \"primate space\".",
         },
         new()
         {
             Dentition = Dentition.Primary, Jaw = Jaw.Upper, Position = 4, Kind = ToothKind.FirstMolar,
-            ShortName = "Primul molar temporar",
+            ShortName = "Primary first molar",
             Description =
-                "Cel mai mic molar de lapte și cel mai diferit de ceilalți: coroana seamănă mai degrabă cu a unui premolar, cu doi cuspizi vestibulari și unul palatinal mare. " +
-                "Pe fața vestibulară, lângă colet, are un tubercul cervical proeminent. " +
-                "Cele trei rădăcini sunt subțiri și foarte divergente, ca să cuprindă între ele germenul premolarului.",
+                "The smallest primary molar and the most different from the others: its crown looks more like a premolar, with two buccal cusps and a large palatal one. " +
+                "A prominent cervical tubercle sits on the buccal surface near the neck. " +
+                "The three roots are thin and widely spread, to make room for the premolar germ between them.",
             Functions =
             [
-                "Zdrobește alimentele",
-                "Păstrează spațiul pentru primul premolar permanent",
-                "Susține ocluzia la copil",
+                "Crushes food",
+                "Keeps the space for the first permanent premolar",
+                "Supports the child's bite",
             ],
-            Eruption = "13–19 luni", RootCompletion = "2,5 ani", Exfoliation = "9–11 ani",
+            Eruption = "13–19 months", RootCompletion = "2.5 years", Exfoliation = "9–11 years",
             Dims = new(5.1, 10.0, 7.3, 5.2, 8.5, 6.9),
             Roots = Roots(3, UpperMolarRoots, "3", 3,
-                "Trei rădăcini subțiri și foarte divergente (două vestibulare și una palatinală), care pornesc dintr-un trunchi radicular scurt; între ele se dezvoltă germenul premolarului."),
-            Cusps = Cusps(3, ["mezio-vestibular", "disto-vestibular", "palatinal"],
-                "De regulă trei cuspizi: doi vestibulari (cel mezial este mai mare) și unul palatinal; uneori apare și un mic cuspid disto-palatinal."),
-            Enamel = Note(ThinEnamel, "Smalț subțire; tuberculul cervical vestibular face ca smalțul să se termine printr-o creastă bine conturată la colet."),
-            Dentin = Note(null, "Dentina formează o podea a camerei pulpare subțire, foarte aproape de zona dintre rădăcini."),
+                "Three thin, widely spread roots (two buccal and one palatal) leaving a short root trunk; the premolar germ develops between them."),
+            Cusps = Cusps(3, ["mesiobuccal", "distobuccal", "palatal"],
+                "Usually three cusps: two buccal (the mesial one larger) and one palatal; a small distopalatal cusp sometimes appears as well."),
+            Enamel = Note(ThinEnamel, "Thin enamel; the buccal cervical tubercle makes the enamel end in a well-defined ridge at the neck."),
+            Dentin = Note(null, "The dentin forms a thin floor of the pulp chamber, very close to the area between the roots."),
             Pulp = Note(null,
-                "Camera pulpară mare are coarne pulpare înalte, mai ales cel mezio-vestibular, ușor de atins de o carie sau la prepararea cavității."),
+                "The large pulp chamber has tall pulp horns, especially the mesiobuccal one, which decay or cavity preparation can easily reach."),
             ClinicalNotes =
             [
-                "O carie profundă ajunge repede la pulpă, iar tratamentul obișnuit este pulpotomia.",
-                "Pierderea prematură permite molarilor din spate să migreze și reduce spațiul pentru premolar; se poate folosi un menținător de spațiu.",
-                "O infecție a acestui dinte poate afecta germenul premolarului aflat între rădăcini.",
+                "Deep decay quickly reaches the pulp, and the usual treatment is a pulpotomy.",
+                "Losing it early lets the back molars drift forward and reduces the space for the premolar; a space maintainer can be used.",
+                "An infection of this tooth can damage the premolar germ between its roots.",
             ],
-            FunFact = "Seamănă mai mult cu un premolar decât cu un molar — și, într-adevăr, va fi înlocuit de primul premolar permanent.",
+            FunFact = "It looks more like a premolar than a molar, and it is indeed replaced by the first permanent premolar.",
         },
         new()
         {
             Dentition = Dentition.Primary, Jaw = Jaw.Upper, Position = 5, Kind = ToothKind.SecondMolar,
-            ShortName = "Al doilea molar temporar",
+            ShortName = "Primary second molar",
             Description =
-                "Cel mai mare dinte de lapte de pe arcada superioară, aproape o copie în miniatură a primului molar permanent superior. " +
-                "Are patru cuspizi, o creastă oblică și adesea un tubercul Carabelli pe fața palatinală. " +
-                "Cele trei rădăcini sunt subțiri și larg divergente, adăpostind germenul celui de-al doilea premolar.",
+                "The largest primary tooth of the upper arch, almost a miniature copy of the upper first permanent molar. " +
+                "It has four cusps, an oblique ridge and often a cusp of Carabelli on the palatal side. " +
+                "The three roots are thin and widely spread, holding the germ of the second premolar.",
             Functions =
             [
-                "Macină alimentele — principalul dinte masticator al copilului",
-                "Ghidează erupția primului molar permanent, care apare chiar în spatele lui",
-                "Păstrează spațiul pentru al doilea premolar",
+                "Grinds food; it is the child's main chewing tooth",
+                "Guides the eruption of the first permanent molar, which appears right behind it",
+                "Keeps the space for the second premolar",
             ],
-            Eruption = "25–33 luni", RootCompletion = "3 ani", Exfoliation = "10–12 ani",
+            Eruption = "25–33 months", RootCompletion = "3 years", Exfoliation = "10–12 years",
             Dims = new(5.7, 11.7, 8.2, 6.4, 10.0, 8.3),
             Roots = Roots(3, UpperMolarRoots, "3", 3,
-                "Trei rădăcini lungi față de coroană, subțiri și foarte divergente; rădăcina palatinală este cea mai mare."),
+                "Three roots that are long compared with the crown, thin and widely spread; the palatal root is the largest."),
             Cusps = Cusps(4, FourUpperCusps,
-                "Patru cuspizi, ca la primul molar permanent superior, cel mezio-palatinal fiind cel mai mare; tuberculul Carabelli este frecvent."),
-            Enamel = Note(ThinEnamel, "Smalț subțire, cu fisuri ocluzale care beneficiază de sigilare."),
-            Dentin = Note(null, "Dentina are o grosime redusă între fisuri și coarnele pulpare."),
-            Pulp = Note(null, "Patru coarne pulpare, cel mezio-vestibular foarte înalt; trei canale, câte unul în fiecare rădăcină."),
+                "Four cusps, as on the upper first permanent molar, the mesiopalatal one being the largest; a cusp of Carabelli is common."),
+            Enamel = Note(ThinEnamel, "Thin enamel with occlusal fissures that benefit from sealing."),
+            Dentin = Note(null, "The dentin is thin between the fissures and the pulp horns."),
+            Pulp = Note(null, "Four pulp horns, the mesiobuccal one very tall; three canals, one in each root."),
             ClinicalNotes =
             [
-                "Pierderea lui prematură este una dintre cele mai frecvente cauze de pierdere a spațiului pe arcadă.",
-                "Fața lui distală ghidează poziția primului molar permanent (planul terminal), importantă pentru ocluzie.",
-                "Cariile de pe fețele dintre molarii temporari sunt frecvente și se văd cel mai bine pe radiografii.",
+                "Losing it early is one of the most common causes of space loss in the arch.",
+                "Its distal surface guides the position of the first permanent molar (the terminal plane), which matters for the bite.",
+                "Decay between the primary molars is common and shows best on X-rays.",
             ],
-            FunFact = "Seamănă izbitor cu primul molar permanent superior, inclusiv prin tuberculul Carabelli.",
+            FunFact = "It looks strikingly like the upper first permanent molar, down to the cusp of Carabelli.",
         },
 
         // ---------------------------------------------------------------- lower (quadrants 7, 8)
         new()
         {
             Dentition = Dentition.Primary, Jaw = Jaw.Lower, Position = 1, Kind = ToothKind.CentralIncisor,
-            ShortName = "Incisiv central temporar",
+            ShortName = "Primary central incisor",
             Description =
-                "De obicei primul dinte care apare în gura bebelușului. Este mic, simetric și îngust, cu fața vestibulară netedă și marginea incizală dreaptă. " +
-                "Rădăcina unică este lungă față de coroană, iar germenul incisivului permanent se dezvoltă lingual de ea.",
+                "Usually the first tooth to appear in a baby's mouth. It is small, symmetrical and narrow, with a smooth labial surface and a straight incisal edge. " +
+                "The single root is long compared with the crown, and the permanent incisor germ develops lingual to it.",
             Functions =
             [
-                "Taie alimentele",
-                "Ajută la formarea primelor sunete",
-                "Păstrează spațiul pentru incisivul permanent",
+                "Cuts food",
+                "Helps form the first sounds",
+                "Keeps the space for the permanent incisor",
             ],
-            Eruption = "6–10 luni", RootCompletion = "1,5 ani", Exfoliation = "6–7 ani",
+            Eruption = "6–10 months", RootCompletion = "1.5 years", Exfoliation = "6–7 years",
             Dims = new(5.0, 9.0, 4.2, 3.0, 4.0, 3.5),
             Roots = Roots(1, SingleRoot, "1", 1,
-                "O singură rădăcină subțire, de aproape două ori lungimea coroanei; se resoarbe dinspre partea linguală, unde erupe incisivul permanent."),
-            Cusps = Cusps(0, [], "Nu are cuspizi; marginea incizală este dreaptă și simetrică."),
-            Enamel = Note(ThinEnamel, "Smalțul subțire este protejat de limbă și de salivă, astfel că acest dinte se cariază rar."),
-            Dentin = Note(null, "Dentina formează un strat subțire în jurul unei pulpe relativ mari."),
-            Pulp = Note(null, "Camera pulpară este mare, cu un singur canal care se scurtează pe măsură ce rădăcina se resoarbe."),
+                "A single thin root, almost twice the length of the crown; it resorbs from the lingual side, where the permanent incisor erupts."),
+            Cusps = Cusps(0, [], "No cusps; the incisal edge is straight and symmetrical."),
+            Enamel = Note(ThinEnamel, "The thin enamel is protected by the tongue and saliva, so this tooth rarely decays."),
+            Dentin = Note(null, "The dentin forms a thin layer around a relatively large pulp."),
+            Pulp = Note(null, "The pulp chamber is large, with a single canal that shortens as the root resorbs."),
             ClinicalNotes =
             [
-                "Este adesea cruțat de caria de biberon, datorită protecției oferite de limbă și de glandele salivare din apropiere.",
-                "Incisivii permanenți erup uneori lingual de el, înainte ca dintele de lapte să cadă („dinți pe două rânduri”).",
-                "Erupția lui poate fi însoțită de salivație abundentă și iritabilitate.",
+                "It is often spared by early childhood caries, thanks to the protection of the tongue and the nearby salivary glands.",
+                "The permanent incisors sometimes erupt lingual to it before the baby tooth falls out (\"shark teeth\").",
+                "Its eruption can come with heavy drooling and irritability.",
             ],
-            FunFact = "De obicei este primul dinte care apare în gura bebelușului, în jurul vârstei de 6 luni.",
+            FunFact = "It is usually the first tooth to appear in a baby's mouth, at around 6 months.",
         },
         new()
         {
             Dentition = Dentition.Primary, Jaw = Jaw.Lower, Position = 2, Kind = ToothKind.LateralIncisor,
-            ShortName = "Incisiv lateral temporar",
+            ShortName = "Primary lateral incisor",
             Description =
-                "Puțin mai mare decât incisivul central temporar inferior, cu unghiul disto-incizal mai rotunjit și marginea incizală ușor înclinată. " +
-                "Coroana are o constricție cervicală netă, iar rădăcina este unică, lungă și îngustă.",
+                "Slightly larger than the lower primary central incisor, with a rounder distoincisal angle and a slightly sloping incisal edge. " +
+                "The crown has a clear cervical constriction, and the root is single, long and narrow.",
             Functions =
             [
-                "Taie alimentele",
-                "Completează frontul de incisivi al copilului",
-                "Păstrează spațiul pentru incisivul lateral permanent",
+                "Cuts food",
+                "Completes the child's row of incisors",
+                "Keeps the space for the permanent lateral incisor",
             ],
-            Eruption = "10–16 luni", RootCompletion = "1,5 ani", Exfoliation = "7–8 ani",
+            Eruption = "10–16 months", RootCompletion = "1.5 years", Exfoliation = "7–8 years",
             Dims = new(5.2, 10.0, 4.1, 3.0, 4.0, 3.5),
-            Roots = Roots(1, SingleRoot, "1", 1, "O singură rădăcină lungă și îngustă, ușor curbată distal în treimea apicală."),
-            Cusps = Cusps(0, [], "Nu are cuspizi; marginea incizală coboară ușor spre distal."),
-            Enamel = Note(ThinEnamel, "Smalț subțire și alb, cu o creastă cervicală discretă."),
-            Dentin = Note(null, "Dentina are pereți subțiri, mai ales pe fețele proximale."),
-            Pulp = Note(null, "Un singur canal larg; coarnele pulpare sunt relativ înalte."),
+            Roots = Roots(1, SingleRoot, "1", 1, "A single long, narrow root, slightly curved distally in its apical third."),
+            Cusps = Cusps(0, [], "No cusps; the incisal edge slopes slightly toward distal."),
+            Enamel = Note(ThinEnamel, "Thin, white enamel with a discreet cervical ridge."),
+            Dentin = Note(null, "The dentin has thin walls, especially on the proximal surfaces."),
+            Pulp = Note(null, "A single wide canal; the pulp horns are relatively tall."),
             ClinicalNotes =
             [
-                "Ca și incisivul central, se cariază rar, dar poate fi afectat de traumatisme la copiii care învață să meargă.",
-                "Incisivul lateral permanent poate erupe lingual de el, înainte de căderea lui.",
-                "Dinții fuzionați (doi dinți uniți) apar mai des în zona incisivilor temporari inferiori.",
+                "Like the central incisor, it rarely decays, but it can be injured in toddlers learning to walk.",
+                "The permanent lateral incisor may erupt lingual to it before it falls out.",
+                "Fused teeth (two teeth joined together) are more common among the lower primary incisors.",
             ],
-            FunFact = "Are o rădăcină de aproape două ori mai lungă decât coroana — un detaliu surprinzător pentru un dinte atât de mic.",
+            FunFact = "Its root is almost twice as long as its crown, a surprising detail for such a small tooth.",
         },
         new()
         {
             Dentition = Dentition.Primary, Jaw = Jaw.Lower, Position = 3, Kind = ToothKind.Canine,
-            ShortName = "Canin temporar",
+            ShortName = "Primary canine",
             Description =
-                "Mai îngust decât caninul temporar superior, cu o coroană mai înaltă decât lată și un cuspid mai puțin ascuțit. " +
-                "Creasta distală a cuspidului este mai lungă decât cea mezială. Rădăcina este lungă, subțire și conică.",
+                "Narrower than the upper primary canine, with a crown taller than it is wide and a less pointed cusp. " +
+                "The distal ridge of the cusp is longer than the mesial one. The root is long, thin and conical.",
             Functions =
             [
-                "Sfâșie alimentele",
-                "Ajută la ghidarea mandibulei",
-                "Păstrează spațiul pentru caninul permanent",
+                "Tears food",
+                "Helps guide the mandible",
+                "Keeps the space for the permanent canine",
             ],
-            Eruption = "17–23 luni", RootCompletion = "3 ani și 3 luni", Exfoliation = "9–12 ani",
+            Eruption = "17–23 months", RootCompletion = "3 years 3 months", Exfoliation = "9–12 years",
             Dims = new(6.0, 11.5, 5.0, 3.7, 4.8, 4.0),
-            Roots = Roots(1, SingleRoot, "1", 1, "O singură rădăcină lungă și conică, de aproape două ori lungimea coroanei."),
-            Cusps = Cusps(1, ["cuspidul canin"], "Un singur cuspid, cu creasta distală mai lungă decât cea mezială."),
-            Enamel = Note(ThinEnamel, "Smalț subțire, care se tocește la vârful cuspidului odată cu vârsta."),
-            Dentin = Note(null, "Dentina formează o rădăcină subțire, alături de germenul caninului permanent."),
-            Pulp = Note(null, "Un corn pulpar sub cuspid și un canal larg, care se scurtează prin resorbție."),
+            Roots = Roots(1, SingleRoot, "1", 1, "A single long, conical root, almost twice the length of the crown."),
+            Cusps = Cusps(1, ["canine cusp"], "A single cusp whose distal ridge is longer than the mesial one."),
+            Enamel = Note(ThinEnamel, "Thin enamel that wears at the cusp tip with age."),
+            Dentin = Note(null, "The dentin forms a thin root next to the germ of the permanent canine."),
+            Pulp = Note(null, "A pulp horn under the cusp and a wide canal that shortens through resorption."),
             ClinicalNotes =
             [
-                "Pierderea lui prematură poate determina migrarea incisivilor și devierea liniei mediane.",
-                "Distal de el se află spațiul primatelor de la mandibulă.",
-                "Poate rămâne pe arcadă mai mult decât de obicei dacă germenul permanent este deviat.",
+                "Losing it early can let the incisors drift and shift the midline.",
+                "The lower primate space lies just distal to it.",
+                "It may stay in the mouth longer than usual if the permanent germ is displaced.",
             ],
-            FunFact = "La mandibulă, spațiul primatelor se găsește chiar în spatele caninului de lapte, între el și primul molar temporar.",
+            FunFact = "In the lower jaw, the primate space sits right behind the primary canine, between it and the first primary molar.",
         },
         new()
         {
             Dentition = Dentition.Primary, Jaw = Jaw.Lower, Position = 4, Kind = ToothKind.FirstMolar,
-            ShortName = "Primul molar temporar",
+            ShortName = "Primary first molar",
             Description =
-                "Are o formă unică, ce nu seamănă cu niciun alt dinte. Coroana este alungită mezio-distal, cu o creastă marginală mezială foarte dezvoltată " +
-                "și un tubercul cervical proeminent pe fața vestibulară, în zona mezială. Are patru cuspizi, cei meziali fiind mai mari, " +
-                "și două rădăcini — mezială și distală — subțiri și divergente.",
+                "It has a unique shape that resembles no other tooth. The crown is elongated mesiodistally, with a very developed mesial marginal ridge " +
+                "and a prominent cervical tubercle on the mesial part of the buccal surface. It has four cusps, the mesial ones being larger, " +
+                "and two thin, spread roots, mesial and distal.",
             Functions =
             [
-                "Zdrobește alimentele",
-                "Păstrează spațiul pentru primul premolar inferior",
-                "Susține ocluzia laterală la copil",
+                "Crushes food",
+                "Keeps the space for the lower first premolar",
+                "Supports the child's bite at the side of the arch",
             ],
-            Eruption = "14–18 luni", RootCompletion = "2 ani și 3 luni", Exfoliation = "9–11 ani",
+            Eruption = "14–18 months", RootCompletion = "2 years 3 months", Exfoliation = "9–11 years",
             Dims = new(6.0, 9.8, 7.7, 6.5, 7.0, 5.3),
             Roots = Roots(2, LowerMolarRoots, "3", 3,
-                "Două rădăcini subțiri, mezială și distală, foarte divergente; rădăcina mezială are de obicei două canale."),
+                "Two thin, widely spread roots, mesial and distal; the mesial root usually has two canals."),
             Cusps = Cusps(4, FourLowerCusps,
-                "Patru cuspizi, cei meziali fiind cei mai mari; creasta marginală mezială este atât de dezvoltată încât poate părea un cuspid suplimentar."),
-            Enamel = Note(ThinEnamel, "Smalț subțire, cu un tubercul cervical vestibular proeminent în zona mezială."),
-            Dentin = Note(null, "Dentina este subțire sub fosele ocluzale, așa că o carie atinge repede pulpa."),
-            Pulp = Note(null, "Camera pulpară are patru coarne, cel mezio-vestibular foarte înalt; trei canale (două meziale și unul distal)."),
+                "Four cusps, the mesial ones being the largest; the mesial marginal ridge is so developed that it can look like an extra cusp."),
+            Enamel = Note(ThinEnamel, "Thin enamel with a prominent buccal cervical tubercle on the mesial side."),
+            Dentin = Note(null, "The dentin is thin under the occlusal fossae, so decay reaches the pulp quickly."),
+            Pulp = Note(null, "The pulp chamber has four horns, the mesiobuccal one very tall; three canals (two mesial and one distal)."),
             ClinicalNotes =
             [
-                "Cariile dintre molarii temporari evoluează rapid din cauza smalțului subțire.",
-                "Pulpotomia este tratamentul obișnuit când caria a atins pulpa.",
-                "Pierderea lui timpurie se tratează cu un menținător de spațiu.",
+                "Decay between the primary molars progresses quickly because the enamel is thin.",
+                "Pulpotomy is the usual treatment once decay has reached the pulp.",
+                "Early loss is managed with a space maintainer.",
             ],
-            FunFact = "Are o formă unică, ce nu seamănă cu niciun alt dinte din gură, nici de lapte, nici permanent.",
+            FunFact = "Its shape is unique: it resembles no other tooth in the mouth, primary or permanent.",
         },
         new()
         {
             Dentition = Dentition.Primary, Jaw = Jaw.Lower, Position = 5, Kind = ToothKind.SecondMolar,
-            ShortName = "Al doilea molar temporar",
+            ShortName = "Primary second molar",
             Description =
-                "Cel mai mare dinte de lapte, aproape o copie în miniatură a primului molar permanent inferior, care erupe chiar în spatele lui. " +
-                "Are cinci cuspizi — trei vestibulari, aproape egali, și doi linguali — și două rădăcini, mezială și distală, lungi, subțiri și foarte divergente, " +
-                "între care se dezvoltă germenul celui de-al doilea premolar.",
+                "The largest primary tooth, almost a miniature copy of the lower first permanent molar, which erupts right behind it. " +
+                "It has five cusps (three nearly equal buccal cusps and two lingual ones) and two long, thin, widely spread roots, mesial and distal, " +
+                "between which the germ of the second premolar develops.",
             Functions =
             [
-                "Macină alimentele — principalul dinte masticator al copilului",
-                "Ghidează erupția primului molar permanent inferior",
-                "Păstrează spațiul pentru al doilea premolar",
+                "Grinds food; it is the child's main chewing tooth",
+                "Guides the eruption of the lower first permanent molar",
+                "Keeps the space for the second premolar",
             ],
-            Eruption = "23–31 luni", RootCompletion = "3 ani", Exfoliation = "10–12 ani",
+            Eruption = "23–31 months", RootCompletion = "3 years", Exfoliation = "10–12 years",
             Dims = new(5.5, 11.3, 9.9, 7.2, 8.7, 6.4),
             Roots = Roots(2, LowerMolarRoots, "3", 3,
-                "Două rădăcini lungi, subțiri și larg divergente; cea mezială are de obicei două canale, cea distală unul."),
+                "Two long, thin, widely spread roots; the mesial one usually has two canals and the distal one a single canal."),
             Cusps = Cusps(5, FiveLowerCusps,
-                "Cinci cuspizi, ca la primul molar permanent inferior, dar cei trei cuspizi vestibulari sunt aproape egali ca mărime."),
-            Enamel = Note(ThinEnamel, "Smalț subțire, cu fisuri ocluzale adânci, care beneficiază de sigilare."),
-            Dentin = Note(null, "Dentina este subțire între fisuri și coarnele pulpare, mai ales în partea mezială."),
-            Pulp = Note(null, "Cinci coarne pulpare și trei canale; podeaua camerei pulpare este foarte aproape de zona dintre rădăcini."),
+                "Five cusps, as on the lower first permanent molar, but the three buccal cusps are almost equal in size."),
+            Enamel = Note(ThinEnamel, "Thin enamel with deep occlusal fissures that benefit from sealing."),
+            Dentin = Note(null, "The dentin is thin between the fissures and the pulp horns, especially on the mesial side."),
+            Pulp = Note(null, "Five pulp horns and three canals; the floor of the pulp chamber is very close to the area between the roots."),
             ClinicalNotes =
             [
-                "Dacă germenul celui de-al doilea premolar lipsește, acest dinte poate rămâne pe arcadă până la vârsta adultă.",
-                "Fața lui distală ghidează poziția primului molar permanent (planul terminal).",
-                "Pierderea prematură duce la migrarea molarului permanent spre înainte și la lipsă de spațiu.",
+                "If the germ of the second premolar is missing, this tooth can stay in the mouth into adulthood.",
+                "Its distal surface guides the position of the first permanent molar (the terminal plane).",
+                "Losing it early lets the permanent molar drift forward and leads to a lack of space.",
             ],
             FunFact =
-                "Molarii și caninii de lapte ocupă mai mult loc decât caninii și premolarii care îi înlocuiesc; diferența, o mică rezervă de spațiu, se numește „leeway space”.",
+                "The primary molars and canines take up more room than the canines and premolars that replace them; the difference, a small reserve of space, is called the \"leeway space\".",
         },
     ];
 }

@@ -1,6 +1,6 @@
 /**
- * ToothTypesSection (#tipuri) — "Tipuri de dinți": the four tooth types with SVG silhouettes, counts, shape and
- * function; "Vezi în explorator" filters the 3D explorer (store.setTypeFilter) and jumps to #explorare.
+ * ToothTypesSection (#types): the four tooth types with SVG silhouettes, counts, shape and
+ * function; "View in the explorer" filters the 3D explorer (store.setTypeFilter) and jumps to #explore.
  * docs/SPEC.md §5.5 item 5.
  */
 import { useState, type CSSProperties } from 'react';
@@ -17,26 +17,27 @@ import './ToothTypesSection.css';
 
 type CSSVars = CSSProperties & Record<`--${string}`, string | number>;
 
-/** Articulated / genitive plural forms for accessible names ("incisivii", "a incisivilor"). */
+/** Plural forms used in accessible names. */
 const TYPE_FORMS: Record<ToothType, { def: string; gen: string }> = {
-  incisor: { def: 'incisivii', gen: 'incisivilor' },
-  canine: { def: 'caninii', gen: 'caninilor' },
-  premolar: { def: 'premolarii', gen: 'premolarilor' },
-  molar: { def: 'molarii', gen: 'molarilor' },
+  incisor: { def: 'incisors', gen: 'incisors' },
+  canine: { def: 'canines', gen: 'canines' },
+  premolar: { def: 'premolars', gen: 'premolars' },
+  molar: { def: 'molars', gen: 'molars' },
 };
 
-const COUNT_WORDS = ['niciunul', 'unul', 'doi', 'trei', 'patru'];
+const COUNT_WORDS = ['none', 'one', 'two', 'three', 'four'];
 const countWord = (total: number) => {
   const n = total / 4;
   return Number.isInteger(n) && n < COUNT_WORDS.length ? COUNT_WORDS[n] : String(n);
 };
 
-/** "Câte doi în fiecare cadran; …" — where the type sits in each quadrant, for both dentitions. */
+/** "Two in each quadrant; …": where the type sits in each quadrant, for both dentitions. */
 function quadrantText(info: ToothTypeInfo): string {
-  const perm = `Câte ${countWord(info.permanentCount)} în fiecare cadran`;
-  if (info.primaryCount === info.permanentCount) return `${perm}, în ambele dentiții`;
-  if (info.primaryCount === 0) return `${perm}; lipsesc din dentiția temporară`;
-  return `${perm} (${countWord(info.primaryCount)} în dentiția temporară)`;
+  const word = countWord(info.permanentCount);
+  const perm = `${word.charAt(0).toUpperCase()}${word.slice(1)} in each quadrant`;
+  if (info.primaryCount === info.permanentCount) return `${perm}, in both dentitions`;
+  if (info.primaryCount === 0) return `${perm}; absent from the primary dentition`;
+  return `${perm} (${countWord(info.primaryCount)} in the primary dentition)`;
 }
 
 export default function ToothTypesSection() {
@@ -48,19 +49,19 @@ export default function ToothTypesSection() {
     : undefined;
 
   return (
-    <section id="tipuri" className="section tt" aria-labelledby="tipuri-title">
+    <section id="types" className="section tt" aria-labelledby="types-title">
       <div className="sx-ambient tt__ambient" aria-hidden="true" />
       <div className="container sx-rel">
         <SectionHead
-          id="tipuri"
+          id="types"
           align="center"
-          eyebrow="Morfologie"
+          eyebrow="Morphology"
           title={
             <>
-              Tipuri de <span className="gradient-text">dinți</span>
+              Tooth <span className="gradient-text">types</span>
             </>
           }
-          lead="Fiecare dinte are forma potrivită pentru rolul lui: incisivii taie, caninii sfâșie, premolarii zdrobesc, iar molarii macină. Împreună alcătuiesc o trusă de unelte perfect coordonată."
+          lead="Every tooth has the right shape for its job: incisors cut, canines tear, premolars crush and molars grind. Together they make a perfectly coordinated toolkit."
         />
 
         {types ? (
@@ -72,9 +73,9 @@ export default function ToothTypesSection() {
             ))}
           </ul>
         ) : error ? (
-          <ErrorState what="tipurile de dinți" error={error} onRetry={reload} retrying={loading} />
+          <ErrorState what="the tooth types" error={error} onRetry={reload} retrying={loading} />
         ) : (
-          <ul className="tt__grid" aria-busy="true" aria-label="Se încarcă tipurile de dinți">
+          <ul className="tt__grid" aria-busy="true" aria-label="Loading the tooth types">
             {TYPE_ORDER.map((t) => (
               <li key={t} className="tt__item">
                 <div className="tt__card tt__card--skeleton" aria-hidden="true">
@@ -102,7 +103,7 @@ interface TypeCardProps {
 function TypeCard({ info, index, filtered }: TypeCardProps) {
   const [xray, setXray] = useState(false);
   const color = TYPE_COLORS[info.type];
-  const titleId = `tip-${info.type}-titlu`;
+  const titleId = `type-${info.type}-title`;
 
   return (
     <article
@@ -118,8 +119,8 @@ function TypeCard({ info, index, filtered }: TypeCardProps) {
           type="button"
           className="tt__xray"
           aria-pressed={xray}
-          aria-label={`Arată structura internă a ${TYPE_FORMS[info.type].gen}`}
-          title="Arată structura internă"
+          aria-label={`Show the internal structure of the ${TYPE_FORMS[info.type].gen}`}
+          title="Show the internal structure"
           onClick={() => setXray((v) => !v)}
         >
           <ScanLine size={16} aria-hidden="true" />
@@ -130,7 +131,7 @@ function TypeCard({ info, index, filtered }: TypeCardProps) {
         {filtered ? (
           <span className="tt__filtered">
             <Filter size={12} aria-hidden="true" />
-            Filtru activ
+            Active filter
           </span>
         ) : null}
       </div>
@@ -145,11 +146,11 @@ function TypeCard({ info, index, filtered }: TypeCardProps) {
 
         <dl className="tt__counts">
           <div className="tt__count">
-            <dt>dentiția permanentă</dt>
+            <dt>permanent dentition</dt>
             <dd>{info.permanentCount}</dd>
           </div>
           <div className={cx('tt__count', info.primaryCount === 0 && 'is-zero')}>
-            <dt>dentiția temporară</dt>
+            <dt>primary dentition</dt>
             <dd>{info.primaryCount}</dd>
           </div>
         </dl>
@@ -160,15 +161,15 @@ function TypeCard({ info, index, filtered }: TypeCardProps) {
         </div>
 
         <div className="tt__detail">
-          <h4 className="tt__label">Formă</h4>
+          <h4 className="tt__label">Shape</h4>
           <p>{info.shape}</p>
         </div>
 
         <p className="tt__desc">{info.description}</p>
 
-        <a className="btn tt__cta" href="#explorare" onClick={() => store.setTypeFilter(info.type)}>
-          Vezi în explorator
-          <span className="visually-hidden"> — {TYPE_FORMS[info.type].def}</span>
+        <a className="btn tt__cta" href="#explore" onClick={() => store.setTypeFilter(info.type)}>
+          View in the explorer
+          <span className="visually-hidden">: {TYPE_FORMS[info.type].def}</span>
           <ArrowRight size={16} aria-hidden="true" />
         </a>
       </div>

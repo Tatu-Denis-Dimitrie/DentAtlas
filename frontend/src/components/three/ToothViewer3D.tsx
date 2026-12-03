@@ -87,14 +87,14 @@ export default function ToothViewer3D({ tooth, mode = 'interactive', className }
       {(status === 'loading' || status === 'busy') && (
         <div className={status === 'loading' ? 'tv3d__status' : 'tv3d__status tv3d__status--busy'} role="status">
           <span className="tv3d__spinner" aria-hidden="true" />
-          {status === 'loading' ? 'Se generează modelul 3D…' : 'Se recalculează secțiunea…'}
+          {status === 'loading' ? 'Generating the 3D model…' : 'Updating the section…'}
         </div>
       )}
       {status === 'error' && (
         <div className="tv3d__error" role="alert">
-          <p>Modelul 3D nu a putut fi afișat.</p>
+          <p>The 3D model could not be displayed.</p>
           <button type="button" className="btn btn-sm" onClick={() => setAttempt((n) => n + 1)}>
-            Reîncearcă
+            Try again
           </button>
         </div>
       )}

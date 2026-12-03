@@ -114,7 +114,7 @@ export interface SectionSample {
   /** Millimetres per pixel (isotropic). */
   mmPerPx: number;
   plane: 'buccolingual' | 'mesiodistal';
-  /** Romanian side labels, e.g. "Vestibular" / "Lingual" or "Mezial" / "Distal". */
+  /** Side labels, e.g. "Buccal" / "Lingual" or "Mesial" / "Distal". */
   axisLabels: { left: string; right: string };
   /** Pixel coordinates [x, y] of a point well inside each present class (for label leader lines). */
   anchors: Partial<Record<SectionClass, [number, number]>>;

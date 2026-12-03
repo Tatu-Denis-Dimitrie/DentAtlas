@@ -26,7 +26,7 @@ interface Chip {
 const CHIPS: readonly Chip[] = [
   { key: 'enamel', label: LAYER_LABELS.enamel, ax: 24, ay: 21, tx: 42, ty: 30, side: 'left' },
   { key: 'dentin', label: LAYER_LABELS.dentin, ax: 18, ay: 47, tx: 41, ty: 43, side: 'left' },
-  { key: 'pulp', label: 'Pulpă', ax: 77, ay: 33, tx: 54, ty: 39, side: 'right' },
+  { key: 'pulp', label: 'Pulp', ax: 77, ay: 33, tx: 54, ty: 39, side: 'right' },
   { key: 'nerves', label: LAYER_LABELS.nerves, ax: 80, ay: 66, tx: 55, ty: 63, side: 'right' },
 ];
 
@@ -34,13 +34,13 @@ function Placeholder({ tooth, loading }: { tooth?: Tooth; loading: boolean }) {
   return (
     <div className={cx('showcase__placeholder', loading && 'is-loading')}>
       <ToothGlyph tooth={tooth ?? FALLBACK_MOLAR} className="showcase__glyph is-lit" pad={1.2} />
-      {loading && <span className="showcase__loading">Se încarcă modelul 3D…</span>}
+      {loading && <span className="showcase__loading">Loading the 3D model…</span>}
     </div>
   );
 }
 
 export interface HeroShowcaseProps {
-  /** FDI number of the showcased tooth (opened in the drawer by "Vezi în detaliu"). */
+  /** FDI number of the showcased tooth (opened in the drawer by "View in detail"). */
   fdi: number;
   /** The tooth data, once loaded. */
   tooth: Tooth | undefined;
@@ -52,7 +52,7 @@ export interface HeroShowcaseProps {
 export default function HeroShowcase({ fdi, tooth, failed, style }: HeroShowcaseProps) {
   const numbering = useAppStore((s) => s.numbering);
   const reduced = usePrefersReducedMotion();
-  const name = tooth?.name ?? 'Primul molar inferior stâng';
+  const name = tooth?.name ?? 'Lower left first molar';
   const number = tooth ? `${NUMBERING_LABELS[numbering].short} ${toothNumber(tooth, numbering)}` : `FDI ${fdi}`;
 
   return (
@@ -60,7 +60,7 @@ export default function HeroShowcase({ fdi, tooth, failed, style }: HeroShowcase
       <div
         className="showcase__stage"
         role="img"
-        aria-label={`Model 3D: ${name.toLowerCase()}, cu smalțul și dentina translucide, pulpa și nervii evidențiați`}
+        aria-label={`3D model of the ${name.toLowerCase()}, with translucent enamel and dentin and highlighted pulp and nerves`}
       >
         <div className="showcase__halo" aria-hidden="true" />
         <svg className="showcase__orbits" viewBox="0 0 400 400" aria-hidden="true">
@@ -145,7 +145,7 @@ export default function HeroShowcase({ fdi, tooth, failed, style }: HeroShowcase
           onMouseEnter={preloadDrawerChunks}
           onFocus={preloadDrawerChunks}
         >
-          Vezi în detaliu
+          View in detail
           <ArrowUpRight size={15} aria-hidden="true" />
         </button>
       </div>

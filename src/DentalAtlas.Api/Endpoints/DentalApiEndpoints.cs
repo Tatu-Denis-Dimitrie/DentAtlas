@@ -15,45 +15,45 @@ public static class DentalApiEndpoints
     {
         var api = app.MapGroup("/api");
 
-        var teeth = api.MapGroup("/teeth").WithTags("Dinți").WithCacheControl(CatalogCache);
+        var teeth = api.MapGroup("/teeth").WithTags("Teeth").WithCacheControl(CatalogCache);
         teeth.MapGet("", GetTeeth)
             .WithName("GetTeeth")
-            .WithSummary("Lista dinților unei dentiții (permanent, primary sau all), sortată după numărul FDI.");
+            .WithSummary("Teeth of a dentition (permanent, primary or all), sorted by FDI number.");
         teeth.MapGet("/{fdi:int}", GetTooth)
             .WithName("GetTooth")
-            .WithSummary("Un dinte, după numărul FDI (11–48 permanenți, 51–85 temporari).");
+            .WithSummary("A single tooth by FDI number (11–48 permanent, 51–85 primary).");
 
-        var layers = api.MapGroup("/layers").WithTags("Straturi").WithCacheControl(CatalogCache);
+        var layers = api.MapGroup("/layers").WithTags("Layers").WithCacheControl(CatalogCache);
         layers.MapGet("", (IToothRepository repo) => TypedResults.Ok(repo.GetLayers()))
             .WithName("GetLayers")
-            .WithSummary("Cele 9 straturi anatomice, de la gingie (1) la nervi (9).");
+            .WithSummary("The 9 anatomical layers, from the gingiva (1) to the nerves (9).");
         layers.MapGet("/{key}", GetLayer)
             .WithName("GetLayer")
-            .WithSummary("Un strat anatomic, după cheie (de exemplu enamel, pdl, nerves).");
+            .WithSummary("A single anatomical layer by key (for example enamel, pdl, nerves).");
 
         api.MapGet("/overview", (IToothRepository repo) => TypedResults.Ok(repo.GetOverview()))
-            .WithTags("Prezentare")
+            .WithTags("Overview")
             .WithName("GetOverview")
-            .WithSummary("Statistici, tipuri de dinți, curiozități și sisteme de numerotare.")
+            .WithSummary("Statistics, tooth types, facts and numbering systems.")
             .WithCacheControl(CatalogCache);
 
         api.MapGet("/quiz", GetQuiz)
             .WithTags("Quiz")
             .WithName("GetQuiz")
-            .WithSummary("Un set aleator de întrebări unice; cu seed, setul este determinist.")
+            .WithSummary("A random set of unique questions; with a seed the set is deterministic.")
             .WithCacheControl("no-store");
 
         api.MapGet("/health", () => TypedResults.Ok(new HealthInfo("ok", AppVersion)))
-            .WithTags("Sistem")
+            .WithTags("System")
             .WithName("GetHealth")
-            .WithSummary("Starea serviciului.")
+            .WithSummary("Service status.")
             .WithCacheControl("no-store");
 
         // Unknown /api/* routes must answer with a JSON 404 instead of falling through to the SPA's index.html.
         api.Map("/{**path}", (string? path) => TypedResults.Problem(
                 statusCode: StatusCodes.Status404NotFound,
-                title: "Resursa nu există",
-                detail: $"Ruta „/api/{path}” nu există."))
+                title: "Resource not found",
+                detail: $"The route /api/{path} does not exist."))
             .ExcludeFromDescription();
 
         return app;
@@ -70,8 +70,8 @@ public static class DentalApiEndpoints
             default:
                 return TypedResults.Problem(
                     statusCode: StatusCodes.Status400BadRequest,
-                    title: "Dentiție invalidă",
-                    detail: $"Valoarea „{dentition}” nu este validă. Valori acceptate: permanent, primary, all.");
+                    title: "Invalid dentition",
+                    detail: $"'{dentition}' is not a valid dentition. Accepted values: permanent, primary, all.");
         }
         return TypedResults.Ok(repo.GetTeeth(filter));
     }
@@ -81,16 +81,16 @@ public static class DentalApiEndpoints
             ? TypedResults.Ok(tooth)
             : TypedResults.Problem(
                 statusCode: StatusCodes.Status404NotFound,
-                title: "Dintele nu există",
-                detail: $"Nu există niciun dinte cu numărul FDI {fdi}.");
+                title: "Tooth not found",
+                detail: $"There is no tooth with FDI number {fdi}.");
 
     private static Results<Ok<ToothLayer>, ProblemHttpResult> GetLayer(string key, IToothRepository repo) =>
         repo.GetLayer(key) is { } layer
             ? TypedResults.Ok(layer)
             : TypedResults.Problem(
                 statusCode: StatusCodes.Status404NotFound,
-                title: "Stratul nu există",
-                detail: $"Nu există niciun strat cu cheia „{key}”.");
+                title: "Layer not found",
+                detail: $"There is no layer with the key '{key}'.");
 
     private static Ok<IReadOnlyList<QuizQuestion>> GetQuiz(IToothRepository repo, int count = 8, int? seed = null) =>
         TypedResults.Ok(repo.GetQuiz(count, seed));
